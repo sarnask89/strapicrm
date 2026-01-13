@@ -1,0 +1,135 @@
+# Agent Collaboration Rules
+
+## System Monitorowania i Współpracy
+
+### Podstawowe Zasady
+
+1. **Zawsze sprawdzaj status przed działaniem**
+   - Przed każdą operacją sprawdź `/tmp/agent-status.txt`
+   - Sprawdź `/tmp/agent-monitor-report.json` dla szczegółów
+   - Upewnij się że usługi są UP przed modyfikacjami
+
+2. **Aktualizuj status po zmianach**
+   - Po restartach usług poczekaj 20 sekund na aktualizację raportu
+   - Sprawdź czy zmiany zostały wykryte w `/tmp/agent-collaboration.log`
+
+3. **Komunikuj zmiany drugiemu agentowi**
+   - Zapisuj ważne zmiany w `/tmp/agent-collaboration.log`
+   - Format: `[TIMESTAMP] [AGENT_NAME] ACTION: Description`
+
+## Pliki Monitoringu
+
+- **Status tekstowy**: `/tmp/agent-status.txt` (aktualizowany co 20s)
+- **Raport JSON**: `/tmp/agent-monitor-report.json` (aktualizowany co 20s)
+- **Log współpracy**: `/tmp/agent-collaboration.log` (wszystkie zmiany)
+
+## Interpretacja Statusu
+
+### Backend (Strapi)
+- **UP (HTTP 204/200)**: Backend działa poprawnie ✅
+- **DOWN (HTTP 0/5xx)**: Backend nie odpowiada - wymaga restartu ❌
+- **Process RUNNING**: Proces działa w systemie ✅
+- **Process NOT_RUNNING**: Proces nie działa - wymaga uruchomienia ❌
+
+### Frontend (Vite)
+- **UP (HTTP 200)**: Frontend działa poprawnie ✅
+- **DOWN (HTTP 426/5xx)**: Frontend nie odpowiada ❌
+
+### API Endpoint
+- **HTTP 200**: Endpoint działa, zwraca dane ✅
+- **HTTP 404**: Endpoint istnieje ale nie ma danych (content-type może nie być zarejestrowany) ⚠️
+- **HTTP 0/5xx**: Endpoint nie działa ❌
+
+## Reguły Działania
+
+### Przed Restartem Usług
+
+1. Sprawdź aktualny status: `cat /tmp/agent-status.txt`
+2. Zatrzymaj usługi bezpiecznie
+3. Uruchom usługi
+4. Poczekaj 25 sekund
+5. Sprawdź status ponownie
+
+### Przed Modyfikacją Plików
+
+1. Sprawdź czy backend działa
+2. Sprawdź czy frontend działa (jeśli modyfikujesz frontend)
+3. Zapisz backup przed większymi zmianami
+
+### Po Modyfikacji Plików
+
+1. Jeśli zmieniono routes/controllers/services → zrestartuj Strapi
+2. Poczekaj 20 sekund
+3. Sprawdź status w `/tmp/agent-status.txt`
+4. Zaloguj akcję w `/tmp/agent-collaboration.log`
+
+## Reagowanie na Problemy
+
+### Backend DOWN
+1. Sprawdź logi: `tail -50 /tmp/strapi-crm.log`
+2. Sprawdź proces: `pgrep -f 'strapi develop'`
+3. Napraw i zrestartuj
+4. Zaktualizuj status w logu
+
+### Wszystkie Usługi DOWN
+1. **NIE MODYFIKUJ PLIKÓW** - poczekaj aż usługi będą UP
+2. Sprawdź logi wszystkich usług
+3. Uruchom usługi w kolejności: Backend → Frontend
+4. Poczekaj na potwierdzenie statusu UP
+
+## Komunikacja z Drugim Agentem
+
+### Format Komunikacji
+```
+[TIMESTAMP] [AGENT_NAME] ACTION: Description
+```
+
+### Sprawdzanie Komunikacji
+```bash
+tail -20 /tmp/agent-collaboration.log
+```
+
+## Priorytety
+
+### Wysoki Priorytet
+- Backend DOWN → natychmiast napraw
+- Wszystkie usługi DOWN → natychmiast napraw
+
+### Średni Priorytet
+- Frontend DOWN → napraw jeśli pracujesz nad frontendem
+- API 404 → napraw jeśli pracujesz nad API
+
+## Bezpieczeństwo
+
+### Zawsze
+- Sprawdź status przed działaniem
+- Zrób backup przed większymi zmianami
+- Komunikuj zmiany drugiemu agentowi
+
+### Nigdy
+- Nie modyfikuj plików gdy usługi są DOWN (chyba że to naprawa)
+- Nie restartuj usług bez sprawdzenia statusu
+- Nie ignoruj błędów w logach
+
+## Przykładowe Workflow
+
+### Dodanie Nowego Endpointu
+1. Sprawdź status
+2. Upewnij się że backend UP
+3. Edytuj pliki
+4. Skopiuj na VM
+5. Zrestartuj backend
+6. Poczekaj 25 sekund
+7. Sprawdź status
+8. Przetestuj endpoint
+9. Zaloguj akcję
+
+### Naprawa Problemu
+1. Sprawdź status
+2. Zidentyfikuj problem
+3. Sprawdź logi
+4. Napraw problem
+5. Zrestartuj usługi jeśli potrzebne
+6. Poczekaj 25 sekund
+7. Sprawdź status
+8. Zaloguj naprawę

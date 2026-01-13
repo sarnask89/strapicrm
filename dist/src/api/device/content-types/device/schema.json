@@ -1,0 +1,70 @@
+{
+    "kind": "collectionType",
+    "collectionName": "devices",
+    "info": {
+        "singularName": "device",
+        "pluralName": "devices",
+        "displayName": "Devices"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "deviceId": {
+            "type": "string",
+            "unique": true
+        },
+        "hostname": {
+            "type": "string"
+        },
+        "deviceType": {
+            "type": "enumeration",
+            "enum": [
+                "PC",
+                "Router",
+                "Dekoder",
+                "GPON",
+                "Switch",
+                "Access Point",
+                "Other"
+            ]
+        },
+        "macAddress": {
+            "type": "string"
+        },
+        "ipAddress": {
+            "type": "string"
+        },
+        "ipv6Address": {
+            "type": "string"
+        },
+        "location": {
+            "type": "string"
+        },
+        "installationDate": {
+            "type": "date"
+        },
+        "lastSeen": {
+            "type": "datetime"
+        },
+        "subscription": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::subscription.subscription",
+            "inversedBy": "devices"
+        },
+        "customer": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::customer.customer",
+            "inversedBy": "devices"
+        },
+        "mikrotikDevice": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::mikrotik-device.mikrotik-device",
+            "inversedBy": "devices"
+        }
+    }
+}

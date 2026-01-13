@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "location_districts",
+  "info": {
+    "singularName": "location-district",
+    "pluralName": "location-districts",
+    "displayName": "Powiaty"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "identifier": {
+      "type": "string"
+    },
+    "state": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-state.location-state",
+      "inversedBy": "districts"
+    },
+    "boroughs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::location-borough.location-borough",
+      "mappedBy": "district"
+    }
+  }
+}

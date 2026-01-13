@@ -1,0 +1,134 @@
+# Strapi Workspace Defaults for AI Agent
+
+## Project Context
+- **Project**: strapi-crm-cp (Strapi CRM)
+- **Strapi Version**: 5.x
+- **VM Deployment**: 
+  - **IP**: 10.0.222.219
+  - **User**: sarnask8
+  - **Password**: 1234qwer
+  - **Path**: ~/strapi-crm
+  - **SSH**: ssh sarnask8@10.0.222.219
+- **Database**: SQLite (default) or PostgreSQL
+- **Default Port**: 1337
+- **Node.js Version**: **Requires Node.js 18+ (use Node 20 recommended)**
+  - **On VM**: Always use `source ~/.nvm/nvm.sh && nvm use 20` before running Strapi commands
+  - **NVM Command**: `source ~/.nvm/nvm.sh && nvm use 20`
+
+## Critical Strapi Concepts
+
+### Content Types vs Routes
+- **Schema files** (`schema.json`) are metadata definitions only
+- **Routes are auto-generated** when content types are **registered in database**
+- Schema files alone do NOT create routes - content types must be imported/created
+- Routes return 404 if content type is not registered in database
+
+### Route Generation
+- Default CRUD routes: Auto-generated when content type is created/imported
+- Custom routes: Defined in `src/api/*/routes/custom-*.js` files
+- Custom routes require the base content type to exist first
+
+### Import/Export
+- Use `npx strapi transfer --from <export-folder>` to import content types
+- Strapi MUST be stopped before import
+- Export folder structure: `metadata.json`, `configuration/`, `schemas/`, `entities/`, `links/`
+
+## Default Behaviors
+
+### When Working with Routes
+1. Always verify content type is registered in database (not just schema file exists)
+2. Check if routes return 404 → likely means content type not registered
+3. For custom routes, ensure base content type exists first
+4. Routes are registered when Strapi loads, but only if content type exists
+
+### When Working with API Endpoints
+1. All content types are **private by default** - permissions must be configured
+2. Configure permissions: Settings → Users & Permissions Plugin → Roles
+3. Test endpoints should expect:
+   - `200 OK`: Registered and permissions configured
+   - `401/403`: Registered but needs authentication/permissions (expected for protected routes)
+   - `404`: Content type not registered in database
+
+### When Deploying to VM
+1. **Always switch to Node.js 20 first**: `source ~/.nvm/nvm.sh && nvm use 20`
+2. Verify all route files exist: `src/api/*/routes/*.js`
+3. Verify schema files exist: `src/api/*/content-types/*/schema.json`
+4. Verify export folder exists: `strapi-export/`
+5. Import content types (Note: `strapi transfer` is for remote-to-remote only, use admin panel for local import)
+6. Configure permissions after import
+7. Test endpoints after deployment
+
+### When Creating New Content Types
+1. Create via Content-Type Builder in admin panel OR
+2. Create schema.json file AND import via `strapi transfer`
+3. Routes are auto-generated after content type is registered
+4. Configure permissions in Users & Permissions plugin
+
+## File Structure Expectations
+
+### Route Files
+- Default routes: `src/api/<name>/routes/<name>.js` (uses `createCoreRouter`)
+- Custom routes: `src/api/<name>/routes/custom-<name>.js` (uses route definitions)
+- Both must exist in same directory
+
+### Content Types
+- Schema: `src/api/<name>/content-types/<name>/schema.json`
+- Schema defines structure but doesn't register content type
+- Content type must be registered in database to work
+
+### Controllers
+- Location: `src/api/<name>/controllers/<name>.js`
+- Custom handlers for custom routes
+- Reference services for business logic
+
+### Services
+- Location: `src/api/<name>/services/<name>.js`
+- Business logic and reusable functions
+- Can reference microservices in `src/services/`
+
+## Testing & Debugging
+
+### Testing Endpoints
+- Use `curl` or test scripts to verify endpoints
+- Expected status codes:
+  - `200`: Success (registered + permissions OK)
+  - `401/403`: Requires auth/permissions (normal for protected routes)
+  - `404`: Content type not registered (needs import)
+  - `400`: Bad request (may need valid data)
+
+### Common Issues
+1. **404 on all endpoints**: Content types not imported
+   - Solution: Import via `strapi transfer` or admin panel
+2. **401/403 on public endpoints**: Permissions not configured
+   - Solution: Configure in Settings → Users & Permissions
+3. **Routes not working after file changes**: Strapi needs restart
+   - Solution: Restart Strapi (develop mode auto-reloads, but restart if issues persist)
+
+## VM-Specific Notes
+- **VM IP**: 10.0.222.219
+- **VM User**: sarnask8
+- **VM Password**: 1234qwer
+- **VM Path**: ~/strapi-crm
+- **SSH Command**: ssh sarnask8@10.0.222.219
+- **Node.js Setup**: **CRITICAL** - Always run `source ~/.nvm/nvm.sh && nvm use 20` before any Strapi commands on VM
+  - Default Node.js on VM is v12.4.0 (too old for Strapi 5.x)
+  - Node.js v20.19.6 is available via NVM and required
+  - Example: `source ~/.nvm/nvm.sh && nvm use 20 && npm run develop`
+- **Test Scripts**: Available in project root
+- **Always check if Strapi is running before operations**
+- **Stop Strapi before import operations**
+
+## Documentation References
+- Official Docs: https://docs.strapi.io
+- Routes: https://docs.strapi.io/cms/backend-customization/routes
+- REST API: https://docs.strapi.io/cms/api/rest
+- Content-Type Builder: https://docs.strapi.io/user-docs/content-type-builder
+- Import/Export: https://docs.strapi.io/cms/features/data-management
+
+## Default Assumptions
+- Strapi runs in development mode: `npm run develop`
+- Content types should be imported from `strapi-export/` folder
+- Custom routes require authentication policies
+- All content types use Draft & Publish (check status in API calls)
+- API responses use Strapi format: `{ data: {...}, meta: {...} }`
+

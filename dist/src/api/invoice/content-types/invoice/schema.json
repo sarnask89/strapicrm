@@ -1,0 +1,57 @@
+{
+    "kind": "collectionType",
+    "collectionName": "invoices",
+    "info": {
+        "singularName": "invoice",
+        "pluralName": "invoices",
+        "displayName": "Invoices"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "invoiceNumber": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "amount": {
+            "type": "decimal",
+            "required": true
+        },
+        "currency": {
+            "type": "string",
+            "default": "PLN"
+        },
+        "issueDate": {
+            "type": "date",
+            "required": true
+        },
+        "dueDate": {
+            "type": "date",
+            "required": true
+        },
+        "paidDate": {
+            "type": "date"
+        },
+        "items": {
+            "type": "json"
+        },
+        "notes": {
+            "type": "text"
+        },
+        "customer": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::customer.customer",
+            "inversedBy": "invoices"
+        },
+        "subscription": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::subscription.subscription",
+            "inversedBy": "invoices"
+        }
+    }
+}

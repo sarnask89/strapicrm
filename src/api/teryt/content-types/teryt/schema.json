@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "teryt_config",
+  "info": {
+    "singularName": "teryt",
+    "pluralName": "teryts",
+    "displayName": "TERYT Import"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "lastImport": {
+      "type": "datetime"
+    },
+    "status": {
+      "type": "string",
+      "default": "idle"
+    }
+  }
+}

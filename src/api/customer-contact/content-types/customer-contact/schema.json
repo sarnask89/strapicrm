@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customer_contacts",
+  "info": {
+    "singularName": "customer-contact",
+    "pluralName": "customer-contacts",
+    "displayName": "Kontakty klientów",
+    "description": "Dane kontaktowe klientów"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "description": "Nazwa kontaktu"
+    },
+    "contact": {
+      "type": "string",
+      "required": true,
+      "description": "Wartość kontaktu (telefon/email/www)"
+    },
+    "contactType": {
+      "type": "enumeration",
+      "enum": ["phone", "mobile", "email", "www", "fax", "gg", "skype", "other"],
+      "default": "phone"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "contacts"
+    }
+  }
+}
+

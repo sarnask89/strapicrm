@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CRM Dashboard</h1>
+            <div class="auth-section">
+                <div id="login-form" class="auth-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button onclick="handleLogin()">Login</button>
+                </div>
+                <div id="user-info" class="user-info" style="display: none;">
+                    <span id="user-email"></span>
+                    <button onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showSection('customers', this)">Customers</button>
+            <button class="tab-btn" onclick="showSection('devices', this)">Devices</button>
+            <button class="tab-btn" onclick="showSection('subscriptions', this)">Subscriptions</button>
+            <button class="tab-btn" onclick="showSection('invoices', this)">Invoices</button>
+            <button class="tab-btn" onclick="showSection('support-tickets', this)">Support Tickets</button>
+            <button class="tab-btn" onclick="showSection('mikrotik-devices', this)">MikroTik Devices</button>
+            <button class="tab-btn" onclick="showSection('internet-tariffs', this)">Internet Tariffs</button>
+        </nav>
+
+        <main>
+            <!-- Customers Section -->
+            <section id="customers-section" class="content-section active">
+                <div class="section-header">
+                    <h2>Customers</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="customer-search" placeholder="Search customers..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onkeyup="filterCustomers()">
+                        <select id="customer-status-filter" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="filterCustomers()">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="suspended">Suspended</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button class="btn-primary" onclick="showCustomerForm()">Add Customer</button>
+                    </div>
+                </div>
+                <div id="customers-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+                <div id="customers-list" class="data-list">
+                    <p class="loading">Loading customers...</p>
+                </div>
+            </section>
+
+            <!-- Devices Section -->
+            <section id="devices-section" class="content-section">
+                <div class="section-header">
+                    <h2>Devices</h2>
+                    <button class="btn-primary" onclick="showDeviceForm()">Add Device</button>
+                </div>
+                <div id="devices-list" class="data-list">
+                    <p class="loading">Loading devices...</p>
+                </div>
+            </section>
+
+            <!-- Subscriptions Section -->
+            <section id="subscriptions-section" class="content-section">
+                <div class="section-header">
+                    <h2>Subscriptions</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="subscription-search" placeholder="Search subscriptions..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onkeyup="filterSubscriptions()">
+                        <button class="btn-primary" onclick="showSubscriptionForm()">Add Subscription</button>
+                    </div>
+                </div>
+                <div id="subscriptions-list" class="data-list">
+                    <p class="loading">Loading subscriptions...</p>
+                </div>
+            </section>
+
+            <!-- Invoices Section -->
+            <section id="invoices-section" class="content-section">
+                <div class="section-header">
+                    <h2>Invoices</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="invoice-search" placeholder="Search invoices..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onkeyup="filterInvoices()">
+                        <select id="invoice-status-filter" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onchange="filterInvoices()">
+                            <option value="">All Status</option>
+                            <option value="sent">Sent</option>
+                            <option value="paid">Paid</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                        <button class="btn-primary" onclick="showInvoiceForm()">Generate Invoice</button>
+                    </div>
+                </div>
+                <div id="invoices-list" class="data-list">
+                    <p class="loading">Loading invoices...</p>
+                </div>
+            </section>
+
+            <!-- Support Tickets Section -->
+            <section id="support-tickets-section" class="content-section">
+                <div class="section-header">
+                    <h2>Support Tickets</h2>
+                    <button class="btn-primary" onclick="showTicketForm()">Create Ticket</button>
+                </div>
+                <div id="support-tickets-list" class="data-list">
+                    <p class="loading">Loading tickets...</p>
+                </div>
+            </section>
+
+            <!-- MikroTik Devices Section -->
+            <section id="mikrotik-devices-section" class="content-section">
+                <div class="section-header">
+                    <h2>MikroTik Devices</h2>
+                    <button class="btn-primary" onclick="showMikrotikDeviceForm()">Add MikroTik Device</button>
+                </div>
+                <div id="mikrotik-devices-list" class="data-list">
+                    <p class="loading">Loading MikroTik devices...</p>
+                </div>
+            </section>
+
+            <!-- Internet Tariffs Section -->
+            <section id="internet-tariffs-section" class="content-section">
+                <div class="section-header">
+                    <h2>Internet Tariffs (Speed Plans)</h2>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="text" id="tariff-search" placeholder="Search tariffs..." style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;" onkeyup="filterTariffs()">
+                        <button class="btn-primary" onclick="showTariffForm()">Add Tariff</button>
+                    </div>
+                </div>
+                <div id="tariffs-list" class="data-list">
+                    <p class="loading">Loading tariffs...</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Forms -->
+        <div id="modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <!-- Test scripts - remove in production -->
+    <script src="test-functions.js"></script>
+    <script src="comprehensive-test.js?v=5"></script>
+</body>
+</html>
+

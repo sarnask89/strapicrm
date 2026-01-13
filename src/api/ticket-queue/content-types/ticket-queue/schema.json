@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ticket_queues",
+  "info": {
+    "singularName": "ticket-queue",
+    "pluralName": "ticket-queues",
+    "displayName": "Kolejki zgłoszeń",
+    "description": "Kolejki helpdesk"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "email": {
+      "type": "email",
+      "description": "Email kolejki"
+    },
+    "description": {
+      "type": "text"
+    },
+    "prefix": {
+      "type": "string",
+      "description": "Prefix numerów zgłoszeń"
+    },
+    "newTicketSubject": {
+      "type": "string",
+      "description": "Temat powiadomienia o nowym zgłoszeniu"
+    },
+    "newTicketBody": {
+      "type": "text",
+      "description": "Treść powiadomienia o nowym zgłoszeniu"
+    },
+    "tickets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::support-ticket.support-ticket",
+      "mappedBy": "queue"
+    }
+  }
+}
+

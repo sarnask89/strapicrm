@@ -1,0 +1,89 @@
+# Dependencies
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist
+build
+.tmp
+.cache
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Logs
+*.log
+logs
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Frontend builds
+frontend/dist
+frontend/build
+snms-frontend/.next
+snms-frontend/out
+simple-frontend/dist
+
+# Documentation
+*.md
+!README.md
+
+# Scripts (keep only essential)
+scripts/*
+!scripts/register-*.js
+
+# Exports
+strapi-export
+*.tar
+*.zip
+
+# VM specific
+vm-sources
+vm-sources-backup
+
+# Test files
+test-*.sh
+test-*.ps1
+*.test.js
+*.spec.js
+
+# Temporary files
+tmp
+temp
+*.tmp
+
+# Agent collaboration
+agent-*.log
+agent-*.txt
+agent-*.json
+
+# Trash
+trash
+usabletrash
+
+
+
+
+

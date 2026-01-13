@@ -1,0 +1,97 @@
+{
+  "kind": "collectionType",
+  "collectionName": "network_nodes",
+  "info": {
+    "singularName": "network-node",
+    "pluralName": "network-nodes",
+    "displayName": "Network Nodes",
+    "description": "Physical network locations and cabinets"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "location": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "cabinet",
+        "pop",
+        "building_node",
+        "distribution_point"
+      ],
+      "default": "cabinet"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "maintenance",
+        "planned",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "latitude": {
+      "type": "decimal"
+    },
+    "longitude": {
+      "type": "decimal"
+    },
+    "powerSource": {
+      "type": "string"
+    },
+    "upsPresent": {
+      "type": "boolean",
+      "default": false
+    },
+    "building": {
+      "type": "string"
+    },
+    "apartment": {
+      "type": "string"
+    },
+    "location_state": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-state.location-state"
+    },
+    "location_district": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-district.location-district"
+    },
+    "location_borough": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-borough.location-borough"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device",
+      "mappedBy": "networkNode"
+    },
+    "location_city": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-city.location-city"
+    },
+    "location_street": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-street.location-street"
+    },
+    "importedLocation": {
+      "type": "string"
+    }
+  }
+}

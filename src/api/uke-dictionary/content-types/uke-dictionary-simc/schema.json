@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "uke_dictionary_simc",
+  "info": {
+    "singularName": "uke-dictionary-simc",
+    "pluralName": "uke-dictionary-simc-records",
+    "displayName": "UKE Dictionary SIMC",
+    "description": "Słownik SIMC (Identyfikatory Miejscowości) - synchronizacja z GUS"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "terc": {
+      "type": "string",
+      "required": true,
+      "description": "Kod TERC gminy (7 cyfr)"
+    },
+    "rodz": {
+      "type": "string",
+      "description": "Rodzaj miejscowości"
+    },
+    "rm": {
+      "type": "string",
+      "description": "Ród miejscowości"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "validFrom": {
+      "type": "date"
+    },
+    "validTo": {
+      "type": "date"
+    },
+    "syncDate": {
+      "type": "datetime",
+      "description": "Data ostatniej synchronizacji z GUS"
+    },
+    "sourceFile": {
+      "type": "string"
+    },
+    "tercRecord": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::uke-dictionary.uke-dictionary-terc",
+      "inversedBy": "simcRecords"
+    },
+    "ulicRecords": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::uke-dictionary.uke-dictionary-ulic",
+      "mappedBy": "simcRecord"
+    }
+  }
+}

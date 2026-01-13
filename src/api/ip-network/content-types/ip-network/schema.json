@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ip_networks",
+  "info": {
+    "singularName": "ip-network",
+    "pluralName": "ip-networks",
+    "displayName": "IP Networks",
+    "description": "Network subnets management"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "networkAddress": {
+      "type": "string",
+      "required": true
+    },
+    "subnetMask": {
+      "type": "string",
+      "required": true,
+      "default": "255.255.255.0"
+    },
+    "gateway": {
+      "type": "string"
+    },
+    "vlanId": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "text"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "reserved",
+        "deprecated"
+      ],
+      "default": "active"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device"
+    },
+    "ip_addresses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ip-address.ip-address"
+    }
+  }
+}
+

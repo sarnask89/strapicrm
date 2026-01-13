@@ -1,0 +1,16 @@
+# Deleted Microservice Integration Files
+
+The following files were removed from `src/services/MICROSERVICES/` as requested:
+
+1. **billing-service.js** - Billing microservice integration
+2. **ipam-service.js** - IP Address Management microservice integration
+3. **monitoring-service.js** - Monitoring microservice integration
+4. **notification-service.js** - Notification microservice integration
+5. **provisioning-service.js** - Provisioning microservice integration
+
+## Note
+These files were permanently deleted and cannot be recovered from git (no git repository found).
+The MIKROTIK directory and its contents were preserved and moved to `src/services/MICROSERVICES/MIKROTIK/`.
+
+## Date of Deletion
+December 30, 2025

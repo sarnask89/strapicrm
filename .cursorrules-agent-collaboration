@@ -1,0 +1,267 @@
+# Agent Collaboration Rules - Strapi CRM Project
+
+## System Monitorowania i Współpracy Agentów
+
+### Podstawowe Zasady
+
+1. **Zawsze sprawdzaj status przed działaniem**
+   - Przed każdą operacją sprawdź `/tmp/agent-status.txt`
+   - Sprawdź `/tmp/agent-monitor-report.json` dla szczegółów
+   - Upewnij się że usługi są UP przed modyfikacjami
+
+2. **Aktualizuj status po zmianach**
+   - Po restartach usług poczekaj 20 sekund na aktualizację raportu
+   - Sprawdź czy zmiany zostały wykryte w `/tmp/agent-collaboration.log`
+
+3. **Komunikuj zmiany drugiemu agentowi**
+   - Zapisuj ważne zmiany w `/tmp/agent-status.txt` lub dedykowanym pliku komunikacji
+   - Używaj logów w `/tmp/agent-collaboration.log` do komunikacji
+
+## Pliki Monitoringu
+
+### Lokalizacje Raportów
+- **Status tekstowy**: `/tmp/agent-status.txt` (aktualizowany co 20s)
+- **Raport JSON**: `/tmp/agent-monitor-report.json` (aktualizowany co 20s)
+- **Log współpracy**: `/tmp/agent-collaboration.log` (wszystkie zmiany)
+- **Log monitora**: `/tmp/agent-monitor.log` (logi monitora usług)
+
+### Interpretacja Statusu
+
+#### Backend (Strapi)
+- **UP (HTTP 204/200)**: Backend działa poprawnie
+- **DOWN (HTTP 0/5xx)**: Backend nie odpowiada - wymaga restartu
+- **Process RUNNING**: Proces działa w systemie
+- **Process NOT_RUNNING**: Proces nie działa - wymaga uruchomienia
+
+#### Frontend (Vite)
+- **UP (HTTP 200)**: Frontend działa poprawnie
+- **DOWN (HTTP 426/5xx)**: Frontend nie odpowiada - sprawdź port 5173
+- **Process RUNNING**: Proces Vite działa
+- **Process NOT_RUNNING**: Proces nie działa - wymaga uruchomienia
+
+#### API Endpoint
+- **HTTP 200**: Endpoint działa, zwraca dane
+- **HTTP 404**: Endpoint istnieje ale nie ma danych (content-type może nie być zarejestrowany)
+- **HTTP 0/5xx**: Endpoint nie działa - problem z backendem lub routes
+
+## Reguły Działania
+
+### Przed Restartem Usług
+
+1. **Sprawdź aktualny status**:
+   ```bash
+   cat /tmp/agent-status.txt
+   ```
+
+2. **Zatrzymaj usługi bezpiecznie**:
+   ```bash
+   pkill -f 'strapi develop'
+   pkill -f 'vite'
+   sleep 2
+   lsof -ti:1337 | xargs kill -9 2>/dev/null || true
+   lsof -ti:5173 | xargs kill -9 2>/dev/null || true
+   ```
+
+3. **Uruchom usługi**:
+   ```bash
+   # Backend
+   cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20
+   nohup npm run develop > /tmp/strapi-crm.log 2>&1 &
+   
+   # Frontend (jeśli potrzebny)
+   cd ~/strapi-crm/frontend && source ~/.nvm/nvm.sh && nvm use 20
+   nohup npm run dev > /tmp/strapi-frontend.log 2>&1 &
+   ```
+
+4. **Poczekaj na aktualizację statusu** (20 sekund) i sprawdź:
+   ```bash
+   sleep 25
+   cat /tmp/agent-status.txt
+   ```
+
+### Przed Modyfikacją Plików
+
+1. **Sprawdź czy backend działa** - jeśli nie, nie modyfikuj plików które wymagają restartu
+2. **Sprawdź czy frontend działa** - jeśli modyfikujesz frontend, upewnij się że działa
+3. **Zapisz backup** przed większymi zmianami
+
+### Po Modyfikacji Plików
+
+1. **Jeśli zmieniono routes/controllers/services**:
+   - Zrestartuj Strapi backend
+   - Poczekaj 20 sekund
+   - Sprawdź status w `/tmp/agent-status.txt`
+
+2. **Jeśli zmieniono frontend**:
+   - Frontend powinien się przeładować automatycznie (HMR)
+   - Jeśli nie, zrestartuj frontend
+   - Sprawdź status
+
+3. **Jeśli zmieniono schema/content-types**:
+   - Zrestartuj Strapi
+   - Sprawdź czy content-type jest widoczny w Content Manager
+   - Sprawdź endpoint API
+
+## Komunikacja z Drugim Agentem
+
+### Plik Komunikacji
+Używaj `/tmp/agent-collaboration.log` do komunikacji:
+- Zapisuj ważne informacje o zmianach
+- Oznaczaj kto dokonał zmiany: `[AGENT_NAME]`
+- Zapisuj timestamp: `[TIMESTAMP]`
+
+### Format Komunikacji
+```
+[TIMESTAMP] [AGENT_NAME] ACTION: Description
+```
+
+Przykłady:
+```
+[2026-01-06T20:00:00Z] [Auto] RESTART: Restarted Strapi backend after route changes
+[2026-01-06T20:05:00Z] [Auto] UPDATE: Updated mikrotik-device routes
+[2026-01-06T20:10:00Z] [Auto] STATUS: Backend UP, Frontend DOWN
+```
+
+### Sprawdzanie Komunikacji Drugiego Agenta
+```bash
+# Ostatnie 20 wpisów
+tail -20 /tmp/agent-collaboration.log
+
+# Wpisy z ostatnich 5 minut
+grep "$(date -d '5 minutes ago' +%Y-%m-%d)" /tmp/agent-collaboration.log
+```
+
+## Reagowanie na Problemy
+
+### Backend DOWN
+1. Sprawdź logi: `tail -50 /tmp/strapi-crm.log`
+2. Sprawdź proces: `pgrep -f 'strapi develop'`
+3. Jeśli proces nie działa - uruchom ponownie
+4. Jeśli proces działa ale HTTP DOWN - sprawdź port 1337
+5. Zaktualizuj status w logu
+
+### Frontend DOWN
+1. Sprawdź logi: `tail -50 /tmp/strapi-frontend.log`
+2. Sprawdź proces: `pgrep -f 'vite'`
+3. Jeśli proces nie działa - uruchom ponownie
+4. Jeśli proces działa ale HTTP DOWN - sprawdź port 5173
+5. Zaktualizuj status w logu
+
+### API Endpoint 404
+1. Sprawdź czy content-type jest zarejestrowany
+2. Sprawdź czy routes istnieją
+3. Sprawdź czy controller ma metody
+4. Użyj skryptu: `node scripts/register-mikrotik-device.js`
+5. Zrestartuj Strapi
+
+### Wszystkie Usługi DOWN
+1. **NIE MODYFIKUJ PLIKÓW** - poczekaj aż usługi będą UP
+2. Sprawdź logi wszystkich usług
+3. Uruchom usługi w kolejności: Backend → Frontend
+4. Poczekaj na potwierdzenie statusu UP
+5. Dopiero wtedy kontynuuj pracę
+
+## Synchronizacja Plików
+
+### Przed Kopiowaniem na VM
+1. Sprawdź status backend - powinien być UP
+2. Sprawdź czy nie ma konfliktów z drugim agentem (sprawdź log)
+3. Skopiuj pliki
+4. Zrestartuj odpowiednie usługi
+5. Sprawdź status po restarcie
+
+### Po Kopiowaniu na VM
+1. Zrestartuj usługi które wymagają restartu
+2. Poczekaj 20 sekund
+3. Sprawdź status w `/tmp/agent-status.txt`
+4. Zaloguj akcję w `/tmp/agent-collaboration.log`
+
+## Monitorowanie w Tle
+
+### Sprawdzanie czy Monitor Działa
+```bash
+pgrep -f 'agent-collaboration-monitor'
+pgrep -f 'monitor-services-node'
+```
+
+### Restart Monitora (jeśli potrzebny)
+```bash
+pkill -f 'agent-collaboration-monitor'
+pkill -f 'monitor-services-node'
+cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20
+nohup node scripts/agent-collaboration-monitor.js > /tmp/agent-collaboration.log 2>&1 &
+```
+
+## Priorytety Działań
+
+### Wysoki Priorytet
+1. **Backend DOWN** - natychmiast napraw
+2. **Wszystkie usługi DOWN** - natychmiast napraw
+3. **Błędy w logach** - sprawdź i napraw
+
+### Średni Priorytet
+1. **Frontend DOWN** - napraw jeśli pracujesz nad frontendem
+2. **API 404** - napraw jeśli pracujesz nad API
+3. **Zmiany w routes** - zrestartuj backend
+
+### Niski Priorytet
+1. **Aktualizacja dokumentacji**
+2. **Optymalizacja kodu**
+3. **Refaktoryzacja**
+
+## Bezpieczeństwo
+
+### Zawsze
+- Sprawdź status przed działaniem
+- Zrób backup przed większymi zmianami
+- Komunikuj zmiany drugiemu agentowi
+- Sprawdź status po zmianach
+
+### Nigdy
+- Nie modyfikuj plików gdy usługi są DOWN (chyba że to naprawa)
+- Nie restartuj usług bez sprawdzenia statusu
+- Nie ignoruj błędów w logach
+- Nie modyfikuj plików monitoringu bez potrzeby
+
+## Przykładowe Workflow
+
+### Workflow: Dodanie Nowego Endpointu
+
+1. **Sprawdź status**: `cat /tmp/agent-status.txt`
+2. **Upewnij się że backend UP**
+3. **Edytuj pliki**: routes, controller, service
+4. **Skopiuj na VM**: `scp files...`
+5. **Zrestartuj backend**: `pkill -f 'strapi develop' && npm run develop &`
+6. **Poczekaj 25 sekund**
+7. **Sprawdź status**: `cat /tmp/agent-status.txt`
+8. **Przetestuj endpoint**: `curl http://localhost:1337/api/...`
+9. **Zaloguj akcję**: `echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] [Auto] ADD: New endpoint created" >> /tmp/agent-collaboration.log`
+
+### Workflow: Naprawa Problemu
+
+1. **Sprawdź status**: `cat /tmp/agent-status.txt`
+2. **Zidentyfikuj problem**: backend/frontend/API
+3. **Sprawdź logi**: `tail -50 /tmp/strapi-crm.log`
+4. **Napraw problem**
+5. **Zrestartuj usługi jeśli potrzebne**
+6. **Poczekaj 25 sekund**
+7. **Sprawdź status**: `cat /tmp/agent-status.txt`
+8. **Zaloguj naprawę**: `echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] [Auto] FIX: Fixed [problem]" >> /tmp/agent-collaboration.log`
+
+## Dokumentacja
+
+- **Pełna dokumentacja**: `AGENT_COLLABORATION_GUIDE.md`
+- **Status synchronizacji**: `SYNC_STATUS.md`
+- **Implementacja DHCP**: `DHCP_BINDING_IMPLEMENTATION_SUMMARY.md`
+
+## Uwagi
+
+- Monitor aktualizuje raporty co 20 sekund
+- Zawsze poczekaj 20-25 sekund po restarcie przed sprawdzeniem statusu
+- Używaj logów do komunikacji z drugim agentem
+- Sprawdzaj status regularnie podczas pracy
+
+
+
+
+

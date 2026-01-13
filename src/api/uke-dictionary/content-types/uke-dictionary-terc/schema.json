@@ -1,0 +1,84 @@
+{
+  "kind": "collectionType",
+  "collectionName": "uke_dictionary_terc",
+  "info": {
+    "singularName": "uke-dictionary-terc",
+    "pluralName": "uke-dictionary-terc-records",
+    "displayName": "UKE Dictionary TERC",
+    "description": "Słownik TERC (Krajowy Rejestr Urzędowy Podziału Terytorialnego) - synchronizacja z GUS"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "województwo",
+        "powiat",
+        "gmina"
+      ],
+      "required": true
+    },
+    "woj": {
+      "type": "string",
+      "description": "Kod województwa (2 cyfry)"
+    },
+    "pow": {
+      "type": "string",
+      "description": "Kod powiatu (2 cyfry)"
+    },
+    "gmi": {
+      "type": "string",
+      "description": "Kod gminy (2 cyfry)"
+    },
+    "rodz": {
+      "type": "string",
+      "description": "Rodzaj jednostki"
+    },
+    "level": {
+      "type": "integer",
+      "description": "Poziom w hierarchii: 1=województwo, 2=powiat, 3=gmina"
+    },
+    "parentCode": {
+      "type": "string",
+      "description": "Kod jednostki nadrzędnej"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "validFrom": {
+      "type": "date",
+      "description": "Data obowiązywania od"
+    },
+    "validTo": {
+      "type": "date",
+      "description": "Data obowiązywania do (null = aktualny)"
+    },
+    "syncDate": {
+      "type": "datetime",
+      "description": "Data ostatniej synchronizacji z GUS"
+    },
+    "sourceFile": {
+      "type": "string",
+      "description": "Nazwa pliku źródłowego z GUS"
+    },
+    "simcRecords": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::uke-dictionary.uke-dictionary-simc",
+      "mappedBy": "tercRecord"
+    }
+  }
+}

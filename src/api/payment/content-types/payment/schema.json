@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "payments",
+  "info": {
+    "singularName": "payment",
+    "pluralName": "payments",
+    "displayName": "Płatności",
+    "description": "Rejestr płatności"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "paymentDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "value": {
+      "type": "decimal",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "description": "Tytuł płatności"
+    },
+    "comment": {
+      "type": "text"
+    },
+    "paymentType": {
+      "type": "enumeration",
+      "enum": ["transfer", "cash", "card", "compensation", "correction", "other"],
+      "default": "transfer"
+    },
+    "docNumber": {
+      "type": "string",
+      "description": "Numer dokumentu"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "payments"
+    },
+    "cashRegister": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cash-register.cash-register",
+      "inversedBy": "payments"
+    },
+    "invoice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::invoice.invoice",
+      "inversedBy": "payments"
+    }
+  }
+}
+

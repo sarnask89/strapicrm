@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "net_links",
+  "info": {
+    "singularName": "net-link",
+    "pluralName": "net-links",
+    "displayName": "Połączenia sieciowe",
+    "description": "Połączenia między urządzeniami sieciowymi"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "srcDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::net-device.net-device",
+      "inversedBy": "linksFrom"
+    },
+    "srcPort": {
+      "type": "integer",
+      "description": "Port źródłowy"
+    },
+    "srcPortName": {
+      "type": "string"
+    },
+    "dstDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::net-device.net-device",
+      "inversedBy": "linksTo"
+    },
+    "dstPort": {
+      "type": "integer",
+      "description": "Port docelowy"
+    },
+    "dstPortName": {
+      "type": "string"
+    },
+    "linkType": {
+      "type": "enumeration",
+      "enum": ["wire", "wireless", "fiber"],
+      "default": "wire"
+    },
+    "technology": {
+      "type": "enumeration",
+      "enum": ["eth10m", "eth100m", "eth1g", "eth10g", "eth25g", "eth40g", "eth100g", "wifi", "lte", "g5", "pon"],
+      "description": "Technologia połączenia"
+    },
+    "speed": {
+      "type": "biginteger",
+      "description": "Prędkość w bps"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["active", "inactive", "planned"],
+      "default": "active"
+    }
+  }
+}

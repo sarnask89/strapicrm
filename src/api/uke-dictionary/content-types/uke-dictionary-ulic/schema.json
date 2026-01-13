@@ -1,0 +1,57 @@
+{
+  "kind": "collectionType",
+  "collectionName": "uke_dictionary_ulic",
+  "info": {
+    "singularName": "uke-dictionary-ulic",
+    "pluralName": "uke-dictionary-ulic-records",
+    "displayName": "UKE Dictionary ULIC",
+    "description": "Słownik ULIC (Identyfikatory Ulic) - synchronizacja z GUS"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "simc": {
+      "type": "string",
+      "required": true,
+      "description": "Kod SIMC miejscowości"
+    },
+    "cecha": {
+      "type": "string",
+      "description": "Cecha nazwy (ul., pl., al. itp.)"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "validFrom": {
+      "type": "date"
+    },
+    "validTo": {
+      "type": "date"
+    },
+    "syncDate": {
+      "type": "datetime",
+      "description": "Data ostatniej synchronizacji z GUS"
+    },
+    "sourceFile": {
+      "type": "string"
+    },
+    "simcRecord": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::uke-dictionary.uke-dictionary-simc",
+      "inversedBy": "ulicRecords"
+    }
+  }
+}

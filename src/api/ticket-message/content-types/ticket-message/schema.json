@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ticket_messages",
+  "info": {
+    "singularName": "ticket-message",
+    "pluralName": "ticket-messages",
+    "displayName": "Ticket Message",
+    "description": "Messages within a support ticket thread"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "content": {
+      "type": "text",
+      "required": true
+    },
+    "authorName": {
+      "type": "string"
+    },
+    "isAdmin": {
+      "type": "boolean",
+      "default": false
+    },
+    "supportTicket": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::support-ticket.support-ticket",
+      "inversedBy": "messages"
+    }
+  }
+}

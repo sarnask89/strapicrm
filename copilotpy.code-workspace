@@ -1,0 +1,24 @@
+{
+	"folders": [
+		{
+			"name": "copilotpy",
+			"path": ".."
+		},
+		{
+			"name": "strapi-local",
+			"path": "../../strapi-local"
+		},
+		{
+			"path": "../../Downloads/instrukcja_techniczna_uslugi_teryt_ws1"
+		}
+	],
+	"settings": {
+		"powershell.cwd": "copilotpy",
+		"livePreview.openPreviewTarget": "External Browser"
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-azuretools.vscode-docker"
+		]
+	}
+}

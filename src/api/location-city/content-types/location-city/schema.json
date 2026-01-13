@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "location_cities",
+  "info": {
+    "singularName": "location-city",
+    "pluralName": "location-cities",
+    "displayName": "Miejscowo\u015bci"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "identifier": {
+      "type": "string",
+      "unique": true
+    },
+    "cityType": {
+      "type": "enumeration",
+      "enum": [
+        "miasto",
+        "wie\u015b",
+        "cz\u0119\u015b\u0107_miasta",
+        "cz\u0119\u015b\u0107_wsi",
+        "osada",
+        "kolonia",
+        "przysi\u00f3\u0142ek",
+        "schronisko"
+      ]
+    },
+    "borough": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-borough.location-borough",
+      "inversedBy": "cities"
+    },
+    "streets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::location-street.location-street",
+      "mappedBy": "city"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device",
+      "mappedBy": "location_city"
+    },
+    "networkNodes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::network-node.network-node",
+      "mappedBy": "location_city"
+    }
+  }
+}

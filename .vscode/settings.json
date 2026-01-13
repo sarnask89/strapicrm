@@ -1,0 +1,53 @@
+{
+  // jdevs.remote-development-ts extension configuration
+  "jdevs.remote-development-ts.enabled": true,
+  "jdevs.remote-development-ts.remoteHost": "10.0.222.219",
+  "jdevs.remote-development-ts.remoteUser": "sarnask8",
+  "jdevs.remote-development-ts.remotePath": "~/strapi-crm",
+  "jdevs.remote-development-ts.localPath": "${workspaceFolder}",
+  "jdevs.remote-development-ts.nodeVersion": "20",
+  "jdevs.remote-development-ts.useNvm": true,
+  "jdevs.remote-development-ts.nvmPath": "~/.nvm/nvm.sh",
+
+  // TypeScript compilation settings for remote development
+  "jdevs.remote-development-ts.compileOnSave": true,
+  "jdevs.remote-development-ts.watchMode": true,
+  "jdevs.remote-development-ts.tsconfigPath": "./tsconfig.json",
+
+  // Remote development preferences
+  "jdevs.remote-development-ts.syncMode": "auto",
+  "jdevs.remote-development-ts.syncExcludes": [
+    "node_modules/**",
+    ".git/**",
+    "dist/**",
+    ".cache/**",
+    ".tmp/**",
+    "*.log",
+    ".vscode/**"
+  ],
+
+  // Build and development commands
+  "jdevs.remote-development-ts.buildCommand": "cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20 && npm run build",
+  "jdevs.remote-development-ts.devCommand": "cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20 && npm run develop",
+  "jdevs.remote-development-ts.testCommand": "cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20 && npm run test",
+
+  // Additional VS Code settings for TypeScript development
+  "typescript.preferences.includePackageJsonAutoImports": "auto",
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "always",
+
+  // File watching and synchronization
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.cache/**": true,
+    "**/.tmp/**": true,
+    "**/*.log": true
+  },
+
+  // Remote development status bar
+  "jdevs.remote-development-ts.showStatusBar": true,
+  "jdevs.remote-development-ts.statusBarPriority": 100
+}
+

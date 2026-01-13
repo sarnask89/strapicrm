@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connection Test</title>
+</head>
+<body>
+    <h1>Frontend Connection Test</h1>
+    <div id="results"></div>
+    <script>
+        const results = document.getElementById('results');
+        
+        // Test 1: Check if config loads
+        results.innerHTML += '<h2>Test 1: Loading config.js...</h2>';
+        const script = document.createElement('script');
+        script.src = 'js/config.js';
+        script.onload = () => {
+            results.innerHTML += '<p style="color:green">✓ config.js loaded</p>';
+            results.innerHTML += '<p>API_URL: ' + CONFIG.API_URL + '</p>';
+            
+            // Test 2: Check API connection
+            results.innerHTML += '<h2>Test 2: Testing API connection...</h2>';
+            fetch(CONFIG.API_URL + '/api/customers')
+                .then(response => {
+                    results.innerHTML += '<p>Status: ' + response.status + '</p>';
+                    return response.json();
+                })
+                .then(data => {
+                    results.innerHTML += '<p style="color:green">✓ API connection successful</p>';
+                    results.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                })
+                .catch(error => {
+                    results.innerHTML += '<p style="color:red">✗ API connection failed: ' + error.message + '</p>';
+                });
+        };
+        script.onerror = () => {
+            results.innerHTML += '<p style="color:red">✗ Failed to load config.js</p>';
+        };
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>
+

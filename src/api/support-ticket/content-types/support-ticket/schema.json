@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "support_tickets",
+  "info": {
+    "singularName": "support-ticket",
+    "pluralName": "support-tickets",
+    "displayName": "Zgłoszenia",
+    "description": "System obsługi zgłoszeń"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "ticketNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "subject": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "requestor": {
+      "type": "string",
+      "description": "Email lub telefon zgłaszającego"
+    },
+    "priority": {
+      "type": "enumeration",
+      "default": "medium",
+      "enum": ["low", "medium", "high", "urgent"]
+    },
+    "status": {
+      "type": "enumeration",
+      "default": "new",
+      "enum": ["new", "open", "in_progress", "waiting", "resolved", "closed", "deleted"]
+    },
+    "cause": {
+      "type": "enumeration",
+      "enum": ["unknown", "customer", "provider", "other"],
+      "description": "Przyczyna problemu"
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": ["phone", "email", "web", "personal", "other"],
+      "description": "Źródło zgłoszenia"
+    },
+    "createTime": {
+      "type": "datetime"
+    },
+    "resolveTime": {
+      "type": "datetime"
+    },
+    "deadline": {
+      "type": "datetime",
+      "description": "Termin realizacji"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "supportTickets"
+    },
+    "queue": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ticket-queue.ticket-queue",
+      "inversedBy": "tickets"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::ticket-category.ticket-category",
+      "inversedBy": "tickets"
+    },
+    "messages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::ticket-message.ticket-message",
+      "mappedBy": "supportTicket"
+    }
+  }
+}

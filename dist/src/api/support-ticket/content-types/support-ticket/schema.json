@@ -1,0 +1,47 @@
+{
+    "kind": "collectionType",
+    "collectionName": "support_tickets",
+    "info": {
+        "singularName": "support-ticket",
+        "pluralName": "support-tickets",
+        "displayName": "Support-tickets"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "ticketNumber": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "subject": {
+            "type": "string",
+            "required": true
+        },
+        "description": {
+            "type": "text",
+            "required": true
+        },
+        "priority": {
+            "type": "enumeration",
+            "default": "medium",
+            "enum": [
+                "low",
+                "medium",
+                "high",
+                "urgent"
+            ]
+        },
+        "resolvedAt": {
+            "type": "datetime"
+        },
+        "customer": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::customer.customer",
+            "inversedBy": "supportTickets"
+        }
+    }
+}

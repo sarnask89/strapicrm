@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customer_notes",
+  "info": {
+    "singularName": "customer-note",
+    "pluralName": "customer-notes",
+    "displayName": "Notatki klientów",
+    "description": "Notatki wewnętrzne o klientach"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "noteDate": {
+      "type": "datetime"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "customerNotes"
+    }
+  }
+}
+

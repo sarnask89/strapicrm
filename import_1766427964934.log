@@ -1,0 +1,23 @@
+[2025-12-22 18:26:04.938] warn: (Schema Integrity) api::customer.customer does not exist on destination
+[2025-12-22 18:26:04.940] warn: (Schema Integrity) api::subscription.subscription does not exist on destination
+[2025-12-22 18:26:04.940] warn: (Schema Integrity) api::device.device does not exist on destination
+[2025-12-22 18:26:04.941] warn: (Schema Integrity) api::mikrotik-device.mikrotik-device does not exist on destination
+[2025-12-22 18:26:04.941] warn: (Schema Integrity) api::remote-command.remote-command does not exist on destination
+[2025-12-22 18:26:04.942] warn: (Schema Integrity) api::klienci.klienci does not exist on source
+[2025-12-22 18:26:04.943] warn: (Schema Integrity) plugin::upload.file does not exist on source
+[2025-12-22 18:26:04.943] warn: (Schema Integrity) plugin::upload.folder does not exist on source
+[2025-12-22 18:26:04.944] warn: (Schema Integrity) plugin::i18n.locale does not exist on source
+[2025-12-22 18:26:04.944] warn: (Schema Integrity) plugin::content-releases.release does not exist on source
+[2025-12-22 18:26:04.944] warn: (Schema Integrity) plugin::content-releases.release-action does not exist on source
+[2025-12-22 18:26:04.945] warn: (Schema Integrity) plugin::users-permissions.permission does not exist on source
+[2025-12-22 18:26:04.945] warn: (Schema Integrity) plugin::users-permissions.role does not exist on source
+[2025-12-22 18:26:04.946] warn: (Schema Integrity) plugin::users-permissions.user does not exist on source
+[2025-12-22 18:26:04.946] warn: (Schema Integrity) admin::permission does not exist on source
+[2025-12-22 18:26:04.947] warn: (Schema Integrity) admin::user does not exist on source
+[2025-12-22 18:26:04.947] warn: (Schema Integrity) admin::role does not exist on source
+[2025-12-22 18:26:04.947] warn: (Schema Integrity) admin::api-token does not exist on source
+[2025-12-22 18:26:04.948] warn: (Schema Integrity) admin::api-token-permission does not exist on source
+[2025-12-22 18:26:04.948] warn: (Schema Integrity) admin::transfer-token does not exist on source
+[2025-12-22 18:26:04.948] warn: (Schema Integrity) admin::transfer-token-permission does not exist on source
+[2025-12-22 18:26:04.948] warn: (Schema Integrity) admin::session does not exist on source
+[2025-12-22 18:26:04.949] warn: (Schema Integrity) Review workflows feature does not exist on source

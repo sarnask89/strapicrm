@@ -1,0 +1,24 @@
+[2025-12-22 18:32:29.951] warn: (Schema Integrity) plugin::upload.file.plugin does not exist on source
+[2025-12-22 18:32:29.953] warn: (Schema Integrity) plugin::upload.folder.plugin does not exist on source
+[2025-12-22 18:32:29.953] warn: (Schema Integrity) plugin::i18n.locale.plugin does not exist on source
+[2025-12-22 18:32:29.954] warn: (Schema Integrity) plugin::content-releases.release.plugin does not exist on source
+[2025-12-22 18:32:29.955] warn: (Schema Integrity) plugin::content-releases.release-action.plugin does not exist on source
+[2025-12-22 18:32:29.955] warn: (Schema Integrity) plugin::users-permissions.permission.plugin does not exist on source
+[2025-12-22 18:32:29.956] warn: (Schema Integrity) plugin::users-permissions.role.plugin does not exist on source
+[2025-12-22 18:32:29.956] warn: (Schema Integrity) plugin::users-permissions.user.pluginOptions does not exist on destination
+[2025-12-22 18:32:29.957] warn: (Schema Integrity) plugin::users-permissions.user.plugin does not exist on source
+[2025-12-22 18:32:29.957] warn: (Schema Integrity) admin::permission.plugin does not exist on source
+[2025-12-22 18:32:29.957] warn: (Schema Integrity) admin::user.plugin does not exist on source
+[2025-12-22 18:32:29.958] warn: (Schema Integrity) admin::role.plugin does not exist on source
+[2025-12-22 18:32:29.958] warn: (Schema Integrity) admin::api-token.plugin does not exist on source
+[2025-12-22 18:32:29.959] warn: (Schema Integrity) admin::api-token-permission.plugin does not exist on source
+[2025-12-22 18:32:29.959] warn: (Schema Integrity) admin::transfer-token.plugin does not exist on source
+[2025-12-22 18:32:29.959] warn: (Schema Integrity) admin::transfer-token-permission.plugin does not exist on source
+[2025-12-22 18:32:29.959] warn: (Schema Integrity) admin::session.plugin does not exist on source
+[2025-12-22 18:32:29.960] warn: (Schema Integrity) api::customer.customer does not exist on destination
+[2025-12-22 18:32:29.960] warn: (Schema Integrity) api::subscription.subscription does not exist on destination
+[2025-12-22 18:32:29.960] warn: (Schema Integrity) api::device.device does not exist on destination
+[2025-12-22 18:32:29.960] warn: (Schema Integrity) api::mikrotik-device.mikrotik-device does not exist on destination
+[2025-12-22 18:32:29.960] warn: (Schema Integrity) api::remote-command.remote-command does not exist on destination
+[2025-12-22 18:32:29.961] warn: (Schema Integrity) api::klienci.klienci does not exist on source
+[2025-12-22 18:32:29.961] warn: (Schema Integrity) Review workflows feature does not exist on source

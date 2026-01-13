@@ -1,0 +1,235 @@
+{
+  "kind": "collectionType",
+  "collectionName": "szkielets",
+  "info": {
+    "singularName": "szkielet",
+    "pluralName": "szkielets",
+    "displayName": "Szkielet",
+    "description": "Urządzenia szkieletowe i węzły dostępowe - dane do sprawozdań UKE"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": false
+    }
+  },
+  "attributes": {
+    "nazwaUrzadzenia": {
+      "type": "string",
+      "required": true,
+      "unique": false
+    },
+    "identyfikatorUrzadzenia": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "typUrzadzenia": {
+      "type": "enumeration",
+      "enum": [
+        "OLT",
+        "Szkieletowy Switch",
+        "Router",
+        "Punkt Dostępowy",
+        "Węzeł Dostępowy",
+        "Szlaceta Spliterowa",
+        "Szlaceta Rozdzielcza",
+        "Inne"
+      ],
+      "required": true
+    },
+    "producent": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "numerSeryjny": {
+      "type": "string"
+    },
+    "ipAddress": {
+      "type": "string"
+    },
+    "ipv6Address": {
+      "type": "string"
+    },
+    "technologia": {
+      "type": "enumeration",
+      "enum": [
+        "GPON",
+        "FTTH",
+        "FTTB",
+        "Ethernet",
+        "Wireless",
+        "DSL",
+        "HFC",
+        "Mieszana"
+      ],
+      "required": true
+    },
+    "liczbaPortow": {
+      "type": "integer",
+      "min": 0
+    },
+    "liczbaPortowWolnych": {
+      "type": "integer",
+      "min": 0
+    },
+    "liczbaPortowZajetych": {
+      "type": "integer",
+      "min": 0
+    },
+    "pasmoMaksymalne": {
+      "type": "integer",
+      "description": "Maksymalne pasmo w Mbps"
+    },
+    "pasmoObecnieWykorzystywane": {
+      "type": "integer",
+      "description": "Obecnie wykorzystywane pasmo w Mbps"
+    },
+    "statusOperacyjny": {
+      "type": "enumeration",
+      "enum": [
+        "czynne",
+        "nieczynne",
+        "w_budowie",
+        "w_modernizacji",
+        "planowane",
+        "zdemontowane"
+      ],
+      "default": "czynne",
+      "required": true
+    },
+    "dataInstalacji": {
+      "type": "date"
+    },
+    "dataOstatniejAktualizacji": {
+      "type": "date"
+    },
+    "dataOstatniegoSprawdzenia": {
+      "type": "datetime"
+    },
+    "terc": {
+      "type": "string",
+      "description": "Kod TERC gminy (7 cyfr) - wymagany do sprawozdań UKE",
+      "required": true
+    },
+    "simc": {
+      "type": "string",
+      "description": "Kod SIMC miejscowości - wymagany do sprawozdań UKE"
+    },
+    "ulic": {
+      "type": "string",
+      "description": "Kod ULIC ulicy - jeśli dotyczy"
+    },
+    "adresTekstowy": {
+      "type": "text",
+      "description": "Pełny adres tekstowy"
+    },
+    "numerBudynku": {
+      "type": "string"
+    },
+    "numerLokalu": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "decimal",
+      "description": "Szerokość geograficzna (WGS-84) - wymagane do sprawozdań UKE"
+    },
+    "longitude": {
+      "type": "decimal",
+      "description": "Długość geograficzna (WGS-84) - wymagane do sprawozdań UKE"
+    },
+    "wysokoscNpm": {
+      "type": "decimal",
+      "description": "Wysokość n.p.m. w metrach"
+    },
+    "typBudynku": {
+      "type": "enumeration",
+      "enum": [
+        "budynek_mieszkalny",
+        "budynek_uslugowy",
+        "budynek_przemyslowy",
+        "słup_telekomunikacyjny",
+        "maszt",
+        "budynek_szkieletowy",
+        "szafa_telekomunikacyjna",
+        "kontener",
+        "inne"
+      ]
+    },
+    "wlasnoscObiektu": {
+      "type": "enumeration",
+      "enum": [
+        "wlasnosc_wlasna",
+        "dzierzawa",
+        "umowa_wspolpracy",
+        "inne"
+      ]
+    },
+    "wlascielObiektu": {
+      "type": "string",
+      "description": "Nazwa właściciela obiektu/budynku"
+    },
+    "notatki": {
+      "type": "text",
+      "description": "Dodatkowe notatki i uwagi"
+    },
+    "statusZgloszeniaUKE": {
+      "type": "enumeration",
+      "enum": [
+        "nie_zgloszone",
+        "zgloszone",
+        "zweryfikowane",
+        "odrzucone",
+        "wymaga_aktualizacji"
+      ],
+      "default": "nie_zgloszone"
+    },
+    "dataZgloszeniaUKE": {
+      "type": "date",
+      "description": "Data zgłoszenia do UKE"
+    },
+    "numerZgloszeniaUKE": {
+      "type": "string",
+      "description": "Numer zgłoszenia/referencyjny w systemie UKE"
+    },
+    "idWPIT": {
+      "type": "string",
+      "description": "Identyfikator w systemie PIT UKE"
+    },
+    "ostatniaAktualizacjaPIT": {
+      "type": "datetime",
+      "description": "Data ostatniej aktualizacji w systemie PIT"
+    },
+    "daneDoEksportuUKE": {
+      "type": "json",
+      "description": "Dane przygotowane do eksportu do UKE w formacie zgodnym z wymaganiami"
+    },
+    "powiazaneUrzadzenia": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::szkielet.szkielet",
+      "mappedBy": "powiazaneUrzadzenia"
+    },
+    "mikrotikDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::mikrotik-device.mikrotik-device"
+    },
+    "dasanDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::dasan-device.dasan-device"
+    },
+    "zglaszajacy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "admin::user",
+      "description": "Użytkownik, który zgłosił/utworzył wpis"
+    }
+  }
+}
+

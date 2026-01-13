@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "location_boroughs",
+  "info": {
+    "singularName": "location-borough",
+    "pluralName": "location-boroughs",
+    "displayName": "Gminy"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "identifier": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "gmina_miejska",
+        "gmina_wiejska",
+        "gmina_miejsko_wiejska",
+        "miasto",
+        "obszar_wiejski"
+      ]
+    },
+    "district": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-district.location-district",
+      "inversedBy": "boroughs"
+    },
+    "cities": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::location-city.location-city",
+      "mappedBy": "borough"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  strapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "1337:1337"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_CLIENT=sqlite
+      - DATABASE_FILENAME=.tmp/data.db
+      - APP_KEYS=2SqAuw53U5BmZpTroOmkSAbNKk8ALaDOSccAyDrNcHE=,4xZhx8A39E14kHsNq++RDnvtaFUQJs8D3nE5gH8WNZg=
+      - API_TOKEN_SALT=u4PFd6oFImORYhr8wCtPVGnohQw6QLcOsla8r9M9g8M=
+      - ADMIN_JWT_SECRET=TxCxxrFPCQN3kIFyGpd94EYn4mWk17kpR1VXAnCoInU=
+      - JWT_SECRET=MEOWzHYGbrh0o+a/hpgRxg==
+      - TRANSFER_TOKEN_SALT=wjdf9G1SxXvFpuwDhot8oMitL0HgXEIpICi1ThC5F/w=
+      - ENCRYPTION_KEY=FosD91+K+qtuFTITUiHZVIbKjrdLUyHKy3iebpkjUnE=
+    volumes:
+      - ./src:/app/src
+      - ./dist/config:/app/config
+      - ./public:/app/public
+      - strapi_data:/app/.tmp
+      - strapi_uploads:/app/public/uploads
+    restart: unless-stopped
+
+volumes:
+  strapi_data:
+  strapi_uploads:

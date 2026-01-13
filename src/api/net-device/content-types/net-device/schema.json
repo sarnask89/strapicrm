@@ -1,0 +1,104 @@
+{
+  "kind": "collectionType",
+  "collectionName": "net_devices",
+  "info": {
+    "singularName": "net-device",
+    "pluralName": "net-devices",
+    "displayName": "Urządzenia sieciowe",
+    "description": "Sprzęt sieciowy ISP (switche, routery, OLT)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "shortName": {
+      "type": "string",
+      "description": "Krótka nazwa"
+    },
+    "description": {
+      "type": "text"
+    },
+    "location": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text",
+      "description": "Adres fizyczny"
+    },
+    "lat": {
+      "type": "decimal",
+      "description": "Szerokość geograficzna"
+    },
+    "lon": {
+      "type": "decimal",
+      "description": "Długość geograficzna"
+    },
+    "ipAddress": {
+      "type": "string"
+    },
+    "macAddress": {
+      "type": "string"
+    },
+    "serialNumber": {
+      "type": "string"
+    },
+    "ports": {
+      "type": "integer",
+      "description": "Liczba portów"
+    },
+    "purchaseDate": {
+      "type": "date"
+    },
+    "guaranteePeriod": {
+      "type": "integer",
+      "description": "Okres gwarancji (miesiące)"
+    },
+    "nasType": {
+      "type": "enumeration",
+      "enum": ["other", "cisco", "computone", "livingston", "juniper", "max40xx", "multitech", "netserver", "pathras", "patton", "portslave", "tc", "usrhiper", "mikrotik", "ubnt"],
+      "description": "Typ NAS dla RADIUS"
+    },
+    "community": {
+      "type": "string",
+      "description": "SNMP community"
+    },
+    "channelId": {
+      "type": "integer",
+      "description": "ID kanału"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["active", "inactive", "maintenance"],
+      "default": "active"
+    },
+    "deviceType": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::net-device-model.net-device-model",
+      "inversedBy": "devices"
+    },
+    "networks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::network.network",
+      "mappedBy": "netDevice"
+    },
+    "linksFrom": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::net-link.net-link",
+      "mappedBy": "srcDevice"
+    },
+    "linksTo": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::net-link.net-link",
+      "mappedBy": "dstDevice"
+    }
+  }
+}
+

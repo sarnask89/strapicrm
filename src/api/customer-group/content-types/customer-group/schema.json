@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customer_groups",
+  "info": {
+    "singularName": "customer-group",
+    "pluralName": "customer-groups",
+    "displayName": "Grupy klientów",
+    "description": "Grupowanie klientów"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "customersCount": {
+      "type": "integer",
+      "default": 0
+    },
+    "customers": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::customer.customer",
+      "mappedBy": "customerGroup"
+    }
+  }
+}
+

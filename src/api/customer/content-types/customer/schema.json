@@ -1,0 +1,258 @@
+{
+  "kind": "collectionType",
+  "collectionName": "customers",
+  "info": {
+    "singularName": "customer",
+    "pluralName": "customers",
+    "displayName": "Klienci",
+    "description": "Zarządzanie klientami ISP"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "customerId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "firstName": {
+      "type": "string",
+      "required": true,
+      "description": "Imię osoby"
+    },
+    "lastName": {
+      "type": "string",
+      "required": true,
+      "description": "Nazwisko (dla osób fizycznych)"
+    },
+    "customerType": {
+      "type": "enumeration",
+      "enum": [
+        "individual",
+        "business"
+      ],
+      "default": "individual",
+      "description": "0=osoba fizyczna, 1=firma"
+    },
+    "ten": {
+      "type": "string",
+      "description": "NIP"
+    },
+    "ssn": {
+      "type": "string",
+      "description": "PESEL"
+    },
+    "regon": {
+      "type": "string",
+      "description": "REGON"
+    },
+    "rbe": {
+      "type": "string",
+      "description": "Numer KRS"
+    },
+    "icn": {
+      "type": "string",
+      "description": "Numer dowodu osobistego"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "wlaczony",
+        "wylaczony"
+      ],
+      "default": "wlaczony",
+      "description": "Status klienta"
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "phone2": {
+      "type": "string",
+      "description": "Telefon dodatkowy"
+    },
+    "fax": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text",
+      "description": "Pełny adres"
+    },
+    "city": {
+      "type": "string"
+    },
+    "postalCode": {
+      "type": "string"
+    },
+    "countryId": {
+      "type": "integer",
+      "description": "ID kraju"
+    },
+    "building": {
+      "type": "string",
+      "description": "Numer budynku"
+    },
+    "apartment": {
+      "type": "string",
+      "description": "Numer lokalu"
+    },
+    "lat": {
+      "type": "decimal",
+      "description": "Szerokość geograficzna"
+    },
+    "lon": {
+      "type": "decimal",
+      "description": "Długość geograficzna"
+    },
+    "bankAccount": {
+      "type": "string",
+      "description": "Numer konta bankowego"
+    },
+    "balance": {
+      "type": "decimal",
+      "default": 0,
+      "description": "Saldo konta"
+    },
+    "cutoffstop": {
+      "type": "date",
+      "description": "Data wyłączenia usług"
+    },
+    "consentDate": {
+      "type": "date",
+      "description": "Data zgody RODO"
+    },
+    "einvoice": {
+      "type": "boolean",
+      "default": false,
+      "description": "Zgoda na e-fakturę"
+    },
+    "pin": {
+      "type": "string",
+      "description": "PIN do panelu klienta"
+    },
+    "paytype": {
+      "type": "enumeration",
+      "enum": [
+        "transfer",
+        "cash",
+        "card",
+        "directdebit"
+      ],
+      "description": "Typ płatności"
+    },
+    "paytime": {
+      "type": "integer",
+      "default": 14,
+      "description": "Termin płatności (dni)"
+    },
+    "creationDate": {
+      "type": "datetime",
+      "description": "Data utworzenia"
+    },
+    "modDate": {
+      "type": "datetime",
+      "description": "Data modyfikacji"
+    },
+    "deleted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Soft delete"
+    },
+    "message": {
+      "type": "text",
+      "description": "Wiadomość dla klienta"
+    },
+    "notes": {
+      "type": "text",
+      "description": "Notatki wewnętrzne"
+    },
+    "divisionId": {
+      "type": "integer",
+      "description": "ID oddziału"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device",
+      "mappedBy": "customer"
+    },
+    "subscriptions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::subscription.subscription",
+      "mappedBy": "customer"
+    },
+    "invoices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::invoice.invoice",
+      "mappedBy": "customer"
+    },
+    "supportTickets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::support-ticket.support-ticket",
+      "mappedBy": "customer"
+    },
+    "payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment.payment",
+      "mappedBy": "customer"
+    },
+    "contacts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::customer-contact.customer-contact",
+      "mappedBy": "customer"
+    },
+    "customerNotes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::customer-note.customer-note",
+      "mappedBy": "customer"
+    },
+    "customerGroup": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer-group.customer-group",
+      "inversedBy": "customers"
+    },
+    "location_state": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-state.location-state"
+    },
+    "location_district": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-district.location-district"
+    },
+    "location_borough": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-borough.location-borough"
+    },
+    "location_city": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-city.location-city"
+    },
+    "location_street": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-street.location-street"
+    },
+    "importedAddress": {
+      "type": "text"
+    },
+    "importedCity": {
+      "type": "string"
+    }
+  }
+}

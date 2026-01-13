@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "net_device_models",
+  "info": {
+    "singularName": "net-device-model",
+    "pluralName": "net-device-models",
+    "displayName": "Modele urządzeń",
+    "description": "Katalog modeli urządzeń sieciowych"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "Nazwa modelu"
+    },
+    "producer": {
+      "type": "string",
+      "description": "Producent (Cisco, Mikrotik, Ubiquiti, etc.)"
+    },
+    "deviceType": {
+      "type": "enumeration",
+      "enum": ["router", "switch", "olt", "onu", "ap", "bridge", "ups", "other"],
+      "default": "switch"
+    },
+    "alternative": {
+      "type": "string",
+      "description": "Alternatywna nazwa"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::net-device.net-device",
+      "mappedBy": "deviceType"
+    }
+  }
+}
+

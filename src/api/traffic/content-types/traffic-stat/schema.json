@@ -1,0 +1,76 @@
+{
+  "kind": "collectionType",
+  "collectionName": "traffic_stats",
+  "info": {
+    "singularName": "traffic-stat",
+    "pluralName": "traffic-stats",
+    "displayName": "Traffic Statistics"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "deviceId": {
+      "type": "string",
+      "required": true
+    },
+    "deviceType": {
+      "type": "enumeration",
+      "enum": ["mikrotik", "dasan", "generic"],
+      "required": true
+    },
+    "interfaceName": {
+      "type": "string",
+      "required": true
+    },
+    "interfaceIndex": {
+      "type": "integer"
+    },
+    "rxBytes": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "txBytes": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "rxPackets": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "txPackets": {
+      "type": "biginteger",
+      "default": 0
+    },
+    "rxMbps": {
+      "type": "decimal"
+    },
+    "txMbps": {
+      "type": "decimal"
+    },
+    "utilization": {
+      "type": "decimal"
+    },
+    "speed": {
+      "type": "biginteger"
+    },
+    "mikrotikDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::mikrotik-device.mikrotik-device"
+    },
+    "dasanDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::dasan-device.dasan-device"
+    },
+    "snapshot": {
+      "type": "json"
+    }
+  }
+}
+
+
+
+

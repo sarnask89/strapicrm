@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "location_streets",
+  "info": {
+    "singularName": "location-street",
+    "pluralName": "location-streets",
+    "displayName": "Ulice"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "identifier": {
+      "type": "string"
+    },
+    "streetType": {
+      "type": "enumeration",
+      "enum": [
+        "ulica",
+        "aleja",
+        "plac",
+        "skwer",
+        "park",
+        "rondo",
+        "bulwar",
+        "osiedle",
+        "inne"
+      ]
+    },
+    "city": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-city.location-city",
+      "inversedBy": "streets"
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device",
+      "mappedBy": "location_street"
+    },
+    "networkNodes": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::network-node.network-node",
+      "mappedBy": "location_street"
+    }
+  }
+}

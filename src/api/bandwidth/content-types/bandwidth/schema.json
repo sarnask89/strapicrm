@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "bandwidth",
+  "info": {
+    "singularName": "bandwidth",
+    "pluralName": "bandwidths",
+    "displayName": "Bandwidth"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
+
+
+
+

@@ -1,0 +1,116 @@
+{
+    "kind": "collectionType",
+    "collectionName": "customers",
+    "info": {
+        "singularName": "customer",
+        "pluralName": "customers",
+        "displayName": "Klienci"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "firstName": {
+            "type": "string",
+            "required": true,
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "lastName": {
+            "type": "string",
+            "required": true,
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "email": {
+            "type": "email",
+            "required": true,
+            "unique": true
+        },
+        "phone": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "address": {
+            "type": "text",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "city": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "postalCode": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "accountStatus": {
+            "type": "enumeration",
+            "enum": [
+                "active",
+                "suspended",
+                "cancelled",
+                "pending"
+            ],
+            "default": "pending",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "registrationDate": {
+            "type": "date"
+        },
+        "subscriptions": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::subscription.subscription",
+            "mappedBy": "customer"
+        },
+        "devices": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::device.device",
+            "mappedBy": "customer"
+        },
+        "invoices": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::invoice.invoice",
+            "mappedBy": "customer"
+        },
+        "supportTickets": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::support-ticket.support-ticket",
+            "mappedBy": "customer"
+        }
+    }
+}

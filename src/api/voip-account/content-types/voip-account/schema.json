@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "voip_accounts",
+  "info": {
+    "singularName": "voip-account",
+    "pluralName": "voip-accounts",
+    "displayName": "Konta VoIP",
+    "description": "Konta telefonii VoIP"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "login": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "password": {
+      "type": "string",
+      "private": true
+    },
+    "phone": {
+      "type": "string",
+      "description": "Numer telefonu"
+    },
+    "access": {
+      "type": "boolean",
+      "default": true,
+      "description": "Dostęp aktywny"
+    },
+    "balance": {
+      "type": "decimal",
+      "default": 0
+    },
+    "flags": {
+      "type": "integer",
+      "default": 0
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    }
+  }
+}
+

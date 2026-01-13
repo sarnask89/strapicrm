@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "promotions",
+  "info": {
+    "singularName": "promotion",
+    "pluralName": "promotions",
+    "displayName": "Promocje",
+    "description": "Oferty promocyjne"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "discountPercent": {
+      "type": "decimal",
+      "description": "Rabat procentowy"
+    },
+    "discountValue": {
+      "type": "decimal",
+      "description": "Rabat kwotowy"
+    },
+    "fromDate": {
+      "type": "date"
+    },
+    "toDate": {
+      "type": "date"
+    },
+    "tariffs": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tariff.tariff"
+    }
+  }
+}
+

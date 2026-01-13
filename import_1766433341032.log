@@ -1,0 +1,2 @@
+[2025-12-22 19:55:41.037] warn: (Schema Integrity) api::device.device does not exist on destination
+[2025-12-22 19:55:48.373] error: [FATAL] Unresolved differences in schema

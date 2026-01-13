@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "provisioning",
+  "info": {
+    "singularName": "provisioning",
+    "pluralName": "provisionings",
+    "displayName": "Provisioning"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
+
+
+
+

@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_groups",
+  "info": {
+    "singularName": "user-group",
+    "pluralName": "user-groups",
+    "displayName": "Grupy użytkowników",
+    "description": "Grupy uprawnień użytkowników systemu"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "rights": {
+      "type": "text",
+      "description": "Uprawnienia (JSON)"
+    },
+    "usersCount": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
+

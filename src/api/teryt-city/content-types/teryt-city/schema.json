@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "teryt_cities",
+  "info": {
+    "singularName": "teryt-city",
+    "pluralName": "teryt-cities",
+    "displayName": "Teryt City",
+    "description": "GUS SIMC Cities Dictionary"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "cityId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "province": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "community": {
+      "type": "string"
+    }
+  }
+}

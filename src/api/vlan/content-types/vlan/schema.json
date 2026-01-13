@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "vlans",
+  "info": {
+    "singularName": "vlan",
+    "pluralName": "vlans",
+    "displayName": "VLAN",
+    "description": "Definicje sieci VLAN"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "tag": {
+      "type": "integer",
+      "required": true,
+      "description": "VLAN ID (1-4094)"
+    },
+    "customerassignments": {
+      "type": "boolean",
+      "default": false,
+      "description": "Czy przypisywać do klientów"
+    }
+  }
+}
+

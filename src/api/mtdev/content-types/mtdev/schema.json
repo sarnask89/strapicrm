@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mtdevs",
+  "info": {
+    "singularName": "mtdev",
+    "pluralName": "mtdevs",
+    "displayName": "Mtdev"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ida": {
+      "type": "integer",
+      "required": true,
+      "unique": true
+    },
+    "ipaddress": {
+      "type": "string"
+    },
+    "login": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string"
+    }
+  }
+}

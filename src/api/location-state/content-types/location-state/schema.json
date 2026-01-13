@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "location_states",
+  "info": {
+    "singularName": "location-state",
+    "pluralName": "location-states",
+    "displayName": "Wojew\u00f3dztwa"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "identifier": {
+      "type": "string",
+      "unique": true
+    },
+    "districts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::location-district.location-district",
+      "mappedBy": "state"
+    }
+  }
+}

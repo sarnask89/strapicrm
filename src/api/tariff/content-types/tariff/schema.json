@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tariffs",
+  "info": {
+    "singularName": "tariff",
+    "pluralName": "tariffs",
+    "displayName": "Tariffs",
+    "description": "Service plans and pricing"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "downloadSpeed": {
+      "type": "integer",
+      "description": "Download speed in Mbps"
+    },
+    "uploadSpeed": {
+      "type": "integer",
+      "description": "Upload speed in Mbps"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "internet",
+        "tv",
+        "phone",
+        "bundle"
+      ],
+      "default": "internet"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "subscriptions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::subscription.subscription",
+      "mappedBy": "tariff"
+    }
+  }
+}

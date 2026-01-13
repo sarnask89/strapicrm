@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "network_tool",
+  "info": {
+    "singularName": "network-tool",
+    "pluralName": "network-tools",
+    "displayName": "Network Tools"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
+
+
+
+

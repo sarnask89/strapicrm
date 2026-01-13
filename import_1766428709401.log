@@ -1,0 +1,6 @@
+[2025-12-22 18:38:29.405] warn: (Schema Integrity) api::customer.customer does not exist on destination
+[2025-12-22 18:38:29.407] warn: (Schema Integrity) api::subscription.subscription does not exist on destination
+[2025-12-22 18:38:29.408] warn: (Schema Integrity) api::device.device does not exist on destination
+[2025-12-22 18:38:29.408] warn: (Schema Integrity) api::mikrotik-device.mikrotik-device does not exist on destination
+[2025-12-22 18:38:29.409] warn: (Schema Integrity) api::remote-command.remote-command does not exist on destination
+[2025-12-22 18:38:29.409] warn: (Schema Integrity) api::klienci.klienci does not exist on source

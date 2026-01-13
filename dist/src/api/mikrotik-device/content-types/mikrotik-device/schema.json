@@ -1,0 +1,80 @@
+{
+    "kind": "collectionType",
+    "collectionName": "mikrotik_devices",
+    "info": {
+        "singularName": "mikrotik-device",
+        "pluralName": "mikrotik-devices",
+        "displayName": "Mikrotik-devices"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "deviceName": {
+            "type": "string",
+            "required": true
+        },
+        "ipAddress": {
+            "type": "string",
+            "required": true
+        },
+        "username": {
+            "type": "string",
+            "required": true
+        },
+        "password": {
+            "type": "password",
+            "private": true,
+            "required": true
+        },
+        "apiPort": {
+            "type": "integer",
+            "default": 8728
+        },
+        "httpsPort": {
+            "type": "integer",
+            "default": 443
+        },
+        "deviceType": {
+            "type": "enumeration",
+            "enum": [
+                "Router",
+                "Switch",
+                "Access Point",
+                "CAP",
+                "CCR"
+            ]
+        },
+        "model": {
+            "type": "string"
+        },
+        "firmwareVersion": {
+            "type": "string"
+        },
+        "location": {
+            "type": "string"
+        },
+        "latitude": {
+            "type": "decimal"
+        },
+        "longitude": {
+            "type": "decimal"
+        },
+        "lastChecked": {
+            "type": "datetime"
+        },
+        "commands": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::remote-command.remote-command",
+            "mappedBy": "device"
+        },
+        "devices": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::device.device",
+            "mappedBy": "mikrotikDevice"
+        }
+    }
+}

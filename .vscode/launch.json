@@ -1,0 +1,108 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "Attach to Strapi",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": ["<node_internals>/**"],
+      "localRoot": "${workspaceFolder}",
+      "remoteRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Strapi with Debug",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--inspect",
+        "--max-old-space-size=3072"
+      ],
+      "program": "${workspaceFolder}/node_modules/@strapi/strapi/bin/strapi.js",
+      "args": ["develop"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Run Test Services",
+      "runtimeExecutable": "node",
+      "program": "${workspaceFolder}/scripts/test-services.js",
+      "args": ["http://localhost:1337"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "type": "jdevs.remote-development-ts",
+      "request": "launch",
+      "name": "Launch Strapi on Remote VM (Debug)",
+      "preLaunchTask": "jdevs.remote-development-ts: sync",
+      "program": "${workspaceFolder}/node_modules/@strapi/strapi/bin/strapi.js",
+      "args": ["develop"],
+      "runtimeArgs": [
+        "--inspect=0.0.0.0:9229",
+        "--max-old-space-size=3072"
+      ],
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "remoteRoot": "~/strapi-crm",
+      "localRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "jdevs.remote-development-ts",
+      "request": "launch",
+      "name": "Build on Remote VM",
+      "preLaunchTask": "jdevs.remote-development-ts: sync",
+      "program": "${workspaceFolder}/node_modules/@strapi/strapi/bin/strapi.js",
+      "args": ["build"],
+      "runtimeArgs": [
+        "--max-old-space-size=3072"
+      ],
+      "console": "integratedTerminal",
+      "remoteRoot": "~/strapi-crm",
+      "localRoot": "${workspaceFolder}"
+    },
+    {
+      "type": "jdevs.remote-development-ts",
+      "request": "launch",
+      "name": "Run Tests on Remote VM",
+      "preLaunchTask": "jdevs.remote-development-ts: sync",
+      "program": "${workspaceFolder}/scripts/test-services.js",
+      "args": ["http://localhost:1337"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "remoteRoot": "~/strapi-crm",
+      "localRoot": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Strapi + Run Tests",
+      "configurations": [
+        "Launch Strapi with Debug",
+        "Run Test Services"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "Debug Remote Strapi + Run Tests",
+      "configurations": [
+        "Launch Strapi on Remote VM (Debug)",
+        "Run Tests on Remote VM"
+      ],
+      "stopAll": true
+    }
+  ]
+}
+
+
+

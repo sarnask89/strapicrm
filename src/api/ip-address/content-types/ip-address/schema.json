@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ip_addresses",
+  "info": {
+    "singularName": "ip-address",
+    "pluralName": "ip-addresses",
+    "displayName": "IP Addresses"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "ipAddress": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "ipv6Address": {
+      "type": "string"
+    },
+    "allocationType": {
+      "type": "enumeration",
+      "enum": ["static", "dynamic", "reserved"],
+      "default": "dynamic"
+    },
+    "subnet": {
+      "type": "string"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::subscription.subscription"
+    },
+    "device": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::device.device"
+    },
+    "allocatedAt": {
+      "type": "datetime"
+    },
+    "releasedAt": {
+      "type": "datetime"
+    }
+  }
+}
+
+
+
+

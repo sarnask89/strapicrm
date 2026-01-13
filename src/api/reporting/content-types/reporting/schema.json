@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "reporting",
+  "info": {
+    "singularName": "reporting",
+    "pluralName": "reportings",
+    "displayName": "Reporting"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
+
+
+
+

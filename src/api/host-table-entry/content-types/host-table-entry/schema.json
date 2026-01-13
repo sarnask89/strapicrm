@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "host_table_entries",
+  "info": {
+    "singularName": "host-table-entry",
+    "pluralName": "host-table-entries",
+    "displayName": "Host Table Entries",
+    "description": "Tabele hostów zbierane z urządzeń MikroTik i DASAN"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "sourceDeviceId": {
+      "type": "integer",
+      "required": true,
+      "description": "ID urządzenia źródłowego (mikrotik-device lub dasan-device)"
+    },
+    "sourceDeviceType": {
+      "type": "enumeration",
+      "enum": ["mikrotik", "dasan"],
+      "required": true,
+      "description": "Typ urządzenia źródłowego"
+    },
+    "sourceTableType": {
+      "type": "enumeration",
+      "enum": ["bridge-hosts", "dhcp-leases", "arp", "dasan-hosts"],
+      "required": true,
+      "description": "Typ tabeli źródłowej"
+    },
+    "macAddress": {
+      "type": "string",
+      "description": "Adres MAC hosta"
+    },
+    "ipAddress": {
+      "type": "string",
+      "description": "Adres IP hosta"
+    },
+    "hostname": {
+      "type": "string",
+      "description": "Nazwa hosta"
+    },
+    "interface": {
+      "type": "string",
+      "description": "Interfejs sieciowy"
+    },
+    "status": {
+      "type": "string",
+      "description": "Status (active, inactive, expired, etc.)"
+    },
+    "lastSeen": {
+      "type": "datetime",
+      "description": "Ostatnio widziany"
+    },
+    "collectedAt": {
+      "type": "datetime",
+      "required": true,
+      "description": "Data i czas zebrania danych"
+    },
+    "rawData": {
+      "type": "json",
+      "description": "Surowe dane z urządzenia"
+    },
+    "device": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::device.device",
+      "description": "Powiązanie z urządzeniem klienta (jeśli znalezione)"
+    }
+  }
+}
+

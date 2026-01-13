@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "documents",
+  "info": {
+    "singularName": "document",
+    "pluralName": "documents",
+    "displayName": "Dokumenty",
+    "description": "Dokumenty i umowy"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": ["contract", "annex", "protocol", "receipt", "other"],
+      "default": "contract"
+    },
+    "number": {
+      "type": "string",
+      "description": "Numer dokumentu"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "fromDate": {
+      "type": "date",
+      "description": "Data obowiązywania od"
+    },
+    "toDate": {
+      "type": "date",
+      "description": "Data obowiązywania do"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false
+    },
+    "published": {
+      "type": "boolean",
+      "default": false
+    },
+    "content": {
+      "type": "richtext",
+      "description": "Treść dokumentu"
+    },
+    "files": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["files", "images"]
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer"
+    }
+  }
+}
+

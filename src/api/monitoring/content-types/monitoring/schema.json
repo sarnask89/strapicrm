@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "monitoring",
+  "info": {
+    "singularName": "monitoring",
+    "pluralName": "monitorings",
+    "displayName": "Monitoring"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {}
+}
+
+
+
+

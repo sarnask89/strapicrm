@@ -1,0 +1,171 @@
+{
+  "kind": "collectionType",
+  "collectionName": "devices",
+  "info": {
+    "singularName": "device",
+    "pluralName": "devices",
+    "displayName": "Urz\u0105dzenia klienckie",
+    "description": "W\u0119z\u0142y sieciowe klient\u00f3w (nodes)"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "description": "Nazwa urz\u0105dzenia"
+    },
+    "hostname": {
+      "type": "string"
+    },
+    "deviceType": {
+      "type": "enumeration",
+      "enum": [
+        "PC",
+        "Router",
+        "Dekoder",
+        "GPON",
+        "ONU",
+        "Switch",
+        "AP",
+        "Other"
+      ]
+    },
+    "macAddress": {
+      "type": "string"
+    },
+    "ipAddress": {
+      "type": "string",
+      "description": "Adres IP prywatny"
+    },
+    "ipAddressPublic": {
+      "type": "string",
+      "description": "Adres IP publiczny"
+    },
+    "ipv6Address": {
+      "type": "string"
+    },
+    "password": {
+      "type": "string",
+      "private": true,
+      "description": "Has\u0142o do urz\u0105dzenia"
+    },
+    "port": {
+      "type": "integer",
+      "description": "Port na urz\u0105dzeniu nadrz\u0119dnym"
+    },
+    "location": {
+      "type": "string"
+    },
+    "info": {
+      "type": "text",
+      "description": "Informacje dodatkowe"
+    },
+    "access": {
+      "type": "boolean",
+      "default": true,
+      "description": "Dost\u0119p aktywny"
+    },
+    "warning": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flaga ostrze\u017cenia (zawieszenie)"
+    },
+    "authType": {
+      "type": "enumeration",
+      "enum": [
+        "mac",
+        "eap",
+        "pppoe",
+        "dhcp",
+        "static"
+      ],
+      "description": "Typ autoryzacji"
+    },
+    "lastSeen": {
+      "type": "datetime",
+      "description": "Ostatnia aktywno\u015b\u0107"
+    },
+    "installationDate": {
+      "type": "date"
+    },
+    "serialNumber": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "firmwareVersion": {
+      "type": "string"
+    },
+    "purchaseDate": {
+      "type": "date"
+    },
+    "warrantyExpiry": {
+      "type": "date"
+    },
+    "customer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::customer.customer",
+      "inversedBy": "devices"
+    },
+    "network": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::network.network",
+      "inversedBy": "devices"
+    },
+    "netDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::net-device.net-device",
+      "description": "Urz\u0105dzenie nadrz\u0119dne (switch/router)"
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::subscription.subscription",
+      "inversedBy": "devices"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "inactive",
+        "maintenance",
+        "online",
+        "offline"
+      ],
+      "default": "active"
+    },
+    "importedLocation": {
+      "type": "string"
+    },
+    "location_city": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-city.location-city"
+    },
+    "location_street": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::location-street.location-street"
+    },
+    "dhcpLeaseId": {
+      "type": "string",
+      "description": "Unikalny identyfikator powiązania z DHCP lease (SNMS-XXXXXXXX-ID)"
+    },
+    "mikrotikDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::mikrotik-device.mikrotik-device",
+      "inversedBy": "devices",
+      "description": "Urządzenie MikroTik obsługujące DHCP"
+    }
+  }
+}

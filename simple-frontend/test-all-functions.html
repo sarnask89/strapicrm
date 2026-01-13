@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Functions Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+        .test-section { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .test-item { padding: 10px; margin: 5px 0; border-left: 4px solid #ddd; }
+        .test-item.pass { border-color: #2ecc71; background: #d4edda; }
+        .test-item.fail { border-color: #e74c3c; background: #f8d7da; }
+        .test-item.skip { border-color: #f39c12; background: #fff3cd; }
+        .test-item.info { border-color: #3498db; background: #e8f4f8; font-weight: bold; }
+        button { padding: 8px 15px; margin: 5px; cursor: pointer; }
+        .summary { font-size: 18px; font-weight: bold; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Frontend Functions Test Suite</h1>
+    <button onclick="runAllTests()">Run All Tests</button>
+    <button onclick="clearResults()">Clear Results</button>
+    <div id="results"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        let testResults = {
+            total: 0,
+            passed: 0,
+            failed: 0,
+            skipped: 0
+        };
+
+        function logTest(name, status, message = '') {
+            // Skip counting for section headers (info messages)
+            if (status === 'skip' || status === 'info') {
+                const resultsEl = document.getElementById('results');
+                const item = document.createElement('div');
+                item.className = `test-item info`;
+                item.style.borderLeft = '4px solid #3498db';
+                item.style.background = '#e8f4f8';
+                item.style.fontWeight = 'bold';
+                item.innerHTML = `📋 ${name} ${message ? '- ' + message : ''}`;
+                resultsEl.appendChild(item);
+                return; // Don't count as a test
+            }
+            
+            testResults.total++;
+            if (status === 'pass') testResults.passed++;
+            else if (status === 'fail') testResults.failed++;
+            else testResults.skipped++;
+
+            const resultsEl = document.getElementById('results');
+            const item = document.createElement('div');
+            item.className = `test-item ${status}`;
+            item.innerHTML = `<strong>${status.toUpperCase()}</strong>: ${name} ${message ? '- ' + message : ''}`;
+            resultsEl.appendChild(item);
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+            testResults = { total: 0, passed: 0, failed: 0, skipped: 0 };
+        }
+
+        async function runAllTests() {
+            clearResults();
+            console.log('Starting comprehensive frontend tests...');
+
+            // Test 1: Check if all required functions exist
+            testFunctionExistence();
+
+            // Test 2: Test utility functions
+            testUtilityFunctions();
+
+            // Test 3: Test API functions
+            await testAPIFunctions();
+
+            // Test 4: Test UI functions
+            testUIFunctions();
+
+            // Test 5: Test form validation
+            testFormValidation();
+
+            // Test 6: Test error handling
+            testErrorHandling();
+
+            // Display summary
+            displaySummary();
+        }
+
+        function testFunctionExistence() {
+            logTest('Function Existence Check', 'info', 'Checking if all functions are defined...');
+            
+            const requiredFunctions = [
+                // Utils
+                'showNotification', 'showSuccess', 'showError', 'showWarning', 'showInfo',
+                'confirmAction', 'validateEmail', 'validateRequired', 'formatErrorMessage',
+                'formatDate', 'formatCurrency',
+                
+                // API
+                'getAuthHeaders', 'apiRequest', 'apiGet', 'apiPost', 'apiPut', 'apiDelete',
+                'fetchCustomers', 'fetchDevices', 'fetchSubscriptions', 'fetchInvoices',
+                'fetchSupportTickets', 'createCustomer', 'updateCustomer', 'deleteCustomer',
+                'getDeviceStatus', 'getDeviceBandwidth', 'getDeviceHealth',
+                'activateSubscription', 'deactivateSubscription', 'modifySubscription',
+                'generateInvoice', 'processPayment', 'getOutstandingBalance',
+                'listBridgeHosts', 'listDHCPLeases', 'mikrotikPing', 'mikrotikArpPing',
+                
+                // App
+                'showLoading', 'showSection', 'loadSectionData', 'loadCustomers',
+                'loadDevices', 'loadSubscriptions', 'loadInvoices', 'loadSupportTickets',
+                'loadTariffs', 'showCustomerForm', 'showDeviceForm', 'showSubscriptionForm',
+                'showTariffForm', 'filterCustomers', 'filterSubscriptions', 'filterInvoices',
+                'filterTariffs'
+            ];
+
+            let missing = [];
+            requiredFunctions.forEach(func => {
+                if (typeof window[func] !== 'function') {
+                    missing.push(func);
+                }
+            });
+
+            if (missing.length === 0) {
+                logTest('All required functions exist', 'pass');
+            } else {
+                logTest('Missing functions', 'fail', `Missing: ${missing.join(', ')}`);
+            }
+        }
+
+        function testUtilityFunctions() {
+            logTest('Utility Functions', 'info', 'Testing utility functions...');
+
+            // Test validateEmail
+            try {
+                if (validateEmail('test@example.com') === true && 
+                    validateEmail('invalid') === false) {
+                    logTest('validateEmail', 'pass');
+                } else {
+                    logTest('validateEmail', 'fail', 'Invalid validation logic');
+                }
+            } catch (e) {
+                logTest('validateEmail', 'fail', e.message);
+            }
+
+            // Test validateRequired
+            try {
+                const errors1 = validateRequired({ name: 'test', email: '' }, ['name', 'email']);
+                const errors2 = validateRequired({ name: 'test', email: 'test@test.com' }, ['name', 'email']);
+                if (errors1.length > 0 && errors2.length === 0) {
+                    logTest('validateRequired', 'pass');
+                } else {
+                    logTest('validateRequired', 'fail', 'Invalid validation');
+                }
+            } catch (e) {
+                logTest('validateRequired', 'fail', e.message);
+            }
+
+            // Test formatErrorMessage
+            try {
+                const msg1 = formatErrorMessage('Simple string');
+                const msg2 = formatErrorMessage({ message: 'Error message' });
+                const msg3 = formatErrorMessage({ error: { message: 'Nested error' } });
+                if (msg1 && msg2 && msg3) {
+                    logTest('formatErrorMessage', 'pass');
+                } else {
+                    logTest('formatErrorMessage', 'fail');
+                }
+            } catch (e) {
+                logTest('formatErrorMessage', 'fail', e.message);
+            }
+        }
+
+        async function testAPIFunctions() {
+            logTest('API Functions', 'info', 'Testing API function structure...');
+
+            // Test if functions are defined
+            const apiFunctions = [
+                'fetchCustomers', 'fetchDevices', 'fetchSubscriptions',
+                'createCustomer', 'updateCustomer', 'deleteCustomer'
+            ];
+
+            let apiErrors = [];
+            apiFunctions.forEach(func => {
+                if (typeof window[func] !== 'function') {
+                    apiErrors.push(func);
+                }
+            });
+
+            if (apiErrors.length === 0) {
+                logTest('API functions defined', 'pass');
+            } else {
+                logTest('API functions missing', 'fail', apiErrors.join(', '));
+            }
+
+            // Test API URL configuration
+            try {
+                if (CONFIG && CONFIG.API_URL) {
+                    logTest('API URL configured', 'pass', `URL: ${CONFIG.API_URL}`);
+                } else {
+                    logTest('API URL configured', 'fail', 'CONFIG.API_URL not found');
+                }
+            } catch (e) {
+                logTest('API URL configured', 'fail', e.message);
+            }
+        }
+
+        function testUIFunctions() {
+            logTest('UI Functions', 'info', 'Testing UI functions...');
+
+            // Test showLoading
+            try {
+                // Create overlay if it doesn't exist (for testing)
+                let overlay = document.getElementById('loading-overlay');
+                if (!overlay) {
+                    overlay = document.createElement('div');
+                    overlay.id = 'loading-overlay';
+                    overlay.style.display = 'none';
+                    document.body.appendChild(overlay);
+                }
+                showLoading(true);
+                overlay = document.getElementById('loading-overlay');
+                if (overlay && overlay.style.display === 'flex') {
+                    showLoading(false);
+                    logTest('showLoading', 'pass');
+                } else {
+                    logTest('showLoading', 'fail', 'Overlay not showing');
+                }
+            } catch (e) {
+                logTest('showLoading', 'fail', e.message);
+            }
+
+            // Test showSection
+            try {
+                // Create mock elements if they don't exist
+                if (!document.getElementById('customers-section')) {
+                    const section = document.createElement('section');
+                    section.id = 'customers-section';
+                    section.className = 'content-section';
+                    document.body.appendChild(section);
+                }
+                
+                const btn = document.createElement('button');
+                btn.className = 'tab-btn';
+                showSection('customers', btn);
+                logTest('showSection', 'pass');
+            } catch (e) {
+                logTest('showSection', 'fail', e.message);
+            }
+
+            // Test notifications
+            try {
+                showSuccess('Test success');
+                showError('Test error');
+                showWarning('Test warning');
+                showInfo('Test info');
+                logTest('Notification functions', 'pass');
+            } catch (e) {
+                logTest('Notification functions', 'fail', e.message);
+            }
+        }
+
+        function testFormValidation() {
+            logTest('Form Validation', 'info', 'Testing form validation...');
+
+            // Test customer form validation
+            try {
+                const errors = validateRequired({
+                    customerId: '',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    email: 'invalid-email'
+                }, ['customerId', 'firstName', 'lastName', 'email']);
+
+                if (errors.length > 0 && !validateEmail('invalid-email')) {
+                    logTest('Customer form validation', 'pass');
+                } else {
+                    logTest('Customer form validation', 'fail');
+                }
+            } catch (e) {
+                logTest('Customer form validation', 'fail', e.message);
+            }
+
+            // Test tariff form validation
+            try {
+                const errors = validateRequired({
+                    planName: 'Test Plan',
+                    bandwidthDown: 0,
+                    bandwidthUp: 50,
+                    price: 99.99
+                }, ['planName', 'bandwidthDown', 'bandwidthUp', 'price']);
+
+                if (errors.length === 0) {
+                    logTest('Tariff form validation', 'pass');
+                } else {
+                    logTest('Tariff form validation', 'fail', errors.join(', '));
+                }
+            } catch (e) {
+                logTest('Tariff form validation', 'fail', e.message);
+            }
+        }
+
+        function testErrorHandling() {
+            logTest('Error Handling', 'info', 'Testing error handling...');
+
+            // Test formatErrorMessage with various error formats
+            const testCases = [
+                { input: 'Simple string', expected: 'Simple string' },
+                { input: { message: 'Error message' }, expected: 'Error message' },
+                { input: { error: { message: 'Nested' } }, expected: 'Nested' },
+                { input: { error: { error: { message: 'Deep nested' } } }, expected: 'Deep nested' }
+            ];
+
+            let allPassed = true;
+            testCases.forEach((testCase, index) => {
+                try {
+                    const result = formatErrorMessage(testCase.input);
+                    if (!result || result === 'An unexpected error occurred') {
+                        allPassed = false;
+                    }
+                } catch (e) {
+                    allPassed = false;
+                }
+            });
+
+            if (allPassed) {
+                logTest('Error message formatting', 'pass');
+            } else {
+                logTest('Error message formatting', 'fail');
+            }
+        }
+
+        function displaySummary() {
+            const resultsEl = document.getElementById('results');
+            const summary = document.createElement('div');
+            summary.className = 'summary';
+            summary.innerHTML = `
+                <h2>Test Summary</h2>
+                <p>Total: ${testResults.total} | 
+                   Passed: <span style="color: #2ecc71;">${testResults.passed}</span> | 
+                   Failed: <span style="color: #e74c3c;">${testResults.failed}</span> | 
+                   Skipped: <span style="color: #f39c12;">${testResults.skipped}</span></p>
+                <p>Success Rate: ${testResults.total > 0 ? ((testResults.passed / testResults.total) * 100).toFixed(1) : 0}%</p>
+            `;
+            resultsEl.insertBefore(summary, resultsEl.firstChild);
+        }
+
+        // Auto-run on load
+        window.addEventListener('load', () => {
+            console.log('Test page loaded. Click "Run All Tests" to start.');
+        });
+    </script>
+</body>
+</html>
+

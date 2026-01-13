@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  strapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: strapi-crm:latest
+    container_name: strapi-crm
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=1337
+      - APP_KEYS=${APP_KEYS:-dev-app-key-1,dev-app-key-2}
+      - ADMIN_JWT_SECRET=${ADMIN_JWT_SECRET:-dev-admin-jwt-secret}
+      - JWT_SECRET=${JWT_SECRET:-dev-jwt-secret}
+      - API_TOKEN_SALT=${API_TOKEN_SALT:-dev-api-token-salt}
+      - TRANSFER_TOKEN_SALT=${TRANSFER_TOKEN_SALT:-dev-transfer-token-salt}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-dev-encryption-key}
+      - DATABASE_FILENAME=.tmp/data.db
+    volumes:
+      - ./data:/app/.tmp
+      - ./public/uploads:/app/public/uploads
+      - ./strapi-export:/app/strapi-export
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:1337/_health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - strapi-network
+
+networks:
+  strapi-network:
+    driver: bridge
+
+
+
+
+

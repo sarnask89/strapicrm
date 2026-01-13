@@ -1,0 +1,57 @@
+{
+    "kind": "collectionType",
+    "collectionName": "kliencis",
+    "info": {
+        "singularName": "klienci",
+        "pluralName": "kliencis",
+        "displayName": "Urządzenia klientów2"
+    },
+    "options": {
+        "draftAndPublish": true
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "Identyfikator": {
+            "type": "integer",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "Hostname": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "Typ": {
+            "type": "enumeration",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            },
+            "enum": [
+                "PC",
+                "Router",
+                "Dekoder",
+                "GPON"
+            ]
+        },
+        "Macaddr": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        }
+    }
+}

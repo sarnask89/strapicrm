@@ -1,0 +1,3 @@
+[2025-12-22 19:08:25.708] warn: (Schema Integrity) api::customer.customer does not exist on destination
+[2025-12-22 19:08:25.710] warn: (Schema Integrity) api::device.device does not exist on destination
+[2025-12-22 19:08:25.711] warn: (Schema Integrity) api::klienci.klienci does not exist on source

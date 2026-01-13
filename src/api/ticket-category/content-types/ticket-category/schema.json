@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "ticket_categories",
+  "info": {
+    "singularName": "ticket-category",
+    "pluralName": "ticket-categories",
+    "displayName": "Kategorie zgłoszeń",
+    "description": "Kategorie klasyfikacji zgłoszeń"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "priority": {
+      "type": "integer",
+      "default": 0,
+      "description": "Priorytet kategorii"
+    },
+    "tickets": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::support-ticket.support-ticket",
+      "mappedBy": "category"
+    }
+  }
+}
+

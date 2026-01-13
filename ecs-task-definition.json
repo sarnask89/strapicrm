@@ -1,0 +1,115 @@
+{
+  "family": "strapi-crm",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::533267226882:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::533267226882:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "strapi-crm",
+      "image": "YOUR_ECR_REPO_URI:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 1337,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "NODE_ENV",
+          "value": "production"
+        },
+        {
+          "name": "HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "PORT",
+          "value": "1337"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "APP_KEYS",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/app-keys"
+        },
+        {
+          "name": "ADMIN_JWT_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/admin-jwt-secret"
+        },
+        {
+          "name": "JWT_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/jwt-secret"
+        },
+        {
+          "name": "API_TOKEN_SALT",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/api-token-salt"
+        },
+        {
+          "name": "TRANSFER_TOKEN_SALT",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/transfer-token-salt"
+        },
+        {
+          "name": "ENCRYPTION_KEY",
+          "valueFrom": "arn:aws:secretsmanager:REGION:533267226882:secret:strapi/encryption-key"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/strapi-crm",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "curl -f http://localhost:1337/_health || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 10,
+        "retries": 3,
+        "startPeriod": 60
+      },
+      "mountPoints": [
+        {
+          "sourceVolume": "strapi-data",
+          "containerPath": "/app/.tmp",
+          "readOnly": false
+        },
+        {
+          "sourceVolume": "strapi-uploads",
+          "containerPath": "/app/public/uploads",
+          "readOnly": false
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "name": "strapi-data",
+      "efsVolumeConfiguration": {
+        "fileSystemId": "YOUR_EFS_FILE_SYSTEM_ID",
+        "rootDirectory": "/strapi-data",
+        "transitEncryption": "ENABLED"
+      }
+    },
+    {
+      "name": "strapi-uploads",
+      "efsVolumeConfiguration": {
+        "fileSystemId": "YOUR_EFS_FILE_SYSTEM_ID",
+        "rootDirectory": "/strapi-uploads",
+        "transitEncryption": "ENABLED"
+      }
+    }
+  ]
+}
+
+
+
+
+

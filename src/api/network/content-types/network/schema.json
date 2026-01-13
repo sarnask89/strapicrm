@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "networks",
+  "info": {
+    "singularName": "network",
+    "pluralName": "networks",
+    "displayName": "Sieci IP",
+    "description": "Definicje sieci IP"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "address": {
+      "type": "string",
+      "required": true,
+      "description": "Adres sieci np. 192.168.1.0"
+    },
+    "mask": {
+      "type": "string",
+      "required": true,
+      "description": "Maska sieci np. 255.255.255.0"
+    },
+    "prefix": {
+      "type": "integer",
+      "description": "Prefix CIDR np. 24"
+    },
+    "gateway": {
+      "type": "string"
+    },
+    "dns": {
+      "type": "string",
+      "description": "DNS Primary"
+    },
+    "dns2": {
+      "type": "string",
+      "description": "DNS Secondary"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "wins": {
+      "type": "string"
+    },
+    "dhcpStart": {
+      "type": "string",
+      "description": "Początek puli DHCP"
+    },
+    "dhcpEnd": {
+      "type": "string",
+      "description": "Koniec puli DHCP"
+    },
+    "notes": {
+      "type": "text"
+    },
+    "interface": {
+      "type": "string",
+      "description": "Interfejs sieciowy"
+    },
+    "vlanId": {
+      "type": "integer",
+      "description": "ID VLAN"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "devices": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::device.device",
+      "mappedBy": "network"
+    },
+    "netDevice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::net-device.net-device",
+      "inversedBy": "networks"
+    }
+  }
+}
+

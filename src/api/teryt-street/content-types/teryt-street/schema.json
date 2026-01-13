@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "teryt_streets",
+  "info": {
+    "singularName": "teryt-street",
+    "pluralName": "teryt-streets",
+    "displayName": "Teryt Street",
+    "description": "GUS ULIC Streets Dictionary"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "streetId": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "cityId": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "string"
+    }
+  }
+}

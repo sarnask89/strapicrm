@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "jdevs.remote-development-ts: sync",
+      "type": "jdevs.remote-development-ts",
+      "command": "sync",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "jdevs.remote-development-ts: build",
+      "type": "jdevs.remote-development-ts",
+      "command": "build",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "jdevs.remote-development-ts: dev",
+      "type": "jdevs.remote-development-ts",
+      "command": "dev",
+      "group": "build",
+      "isBackground": true,
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "jdevs.remote-development-ts: test",
+      "type": "jdevs.remote-development-ts",
+      "command": "test",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Remote: Install Dependencies",
+      "type": "shell",
+      "command": "ssh strapi-vm 'cd ~/strapi-crm && source ~/.nvm/nvm.sh && nvm use 20 && npm install'",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Remote: Restart Strapi",
+      "type": "shell",
+      "command": "ssh strapi-vm 'cd ~/strapi-crm && pkill -f \"strapi develop\" || true && sleep 2 && lsof -ti:1337 | xargs kill -9 2>/dev/null || true && source ~/.nvm/nvm.sh && nvm use 20 && nohup npm run develop > /tmp/strapi-crm.log 2>&1 &'",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Remote: Check Status",
+      "type": "shell",
+      "command": "ssh strapi-vm 'curl -s -o /dev/null -w \"%{http_code}\" http://localhost:1337/_health'",
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
+
